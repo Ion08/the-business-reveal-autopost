@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -12,6 +13,21 @@ HOT = dict(title="FTC challenges $2 billion acquisition of Example Company",
            url="https://www.ftc.gov/example", published=NOW - timedelta(hours=3))
 
 class NewsTest(unittest.TestCase):
+    def test_direct_instagram_login_and_wrong_account_protection(self):
+        with patch.dict("os.environ", {"GITHUB_REPOSITORY": "Ion08/the-business-reveal-autopost",
+                                        "INSTAGRAM_ACCESS_TOKEN": "test-only"}):
+            _, client = news.load_config()
+        self.assertEqual(client.base, "https://graph.instagram.com/v26.0")
+        self.assertEqual(news.legacy.GraphAPI("test-only").base, "https://graph.facebook.com/v26.0")
+        api = Mock()
+        api.request.side_effect = [{"user_id":"123", "username":"thebusinessreveal"},
+                                   {"data":[{"quota_usage":0}]}]
+        self.assertEqual(news.verify_instagram_account(api), "123")
+        api.request.side_effect = None
+        api.request.return_value = {"user_id":"123", "username":"another_account"}
+        with self.assertRaises(news.legacy.PublishError):
+            news.verify_instagram_account(api)
+
     def test_slot_is_local_and_bounded(self):
         self.assertEqual(news.eligible_slot(NOW), "2026-12-11-09")
         self.assertIsNone(news.eligible_slot(NOW + timedelta(minutes=21)))

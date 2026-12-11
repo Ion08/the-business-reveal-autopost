@@ -229,14 +229,27 @@ def load_config():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", repo):
         raise legacy.PublishError("Invalid GITHUB_REPOSITORY")
-    token, ig = (os.environ.get(k, "") for k in ("META_PAGE_ACCESS_TOKEN", "META_IG_USER_ID"))
-    if not token or not ig.isdecimal():
-        raise legacy.PublishError("Missing Meta token or Instagram account ID")
-    return repo, legacy.GraphAPI(token), ig
+    token = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip()
+    if not token:
+        raise legacy.PublishError("Missing Instagram Login secret: INSTAGRAM_ACCESS_TOKEN")
+    return repo, legacy.GraphAPI(token, instagram_login=True)
+
+
+def verify_instagram_account(api):
+    account = api.request("GET", "me", {"fields": "user_id,username"})
+    ig = str(account.get("user_id") or account.get("id") or "")
+    if str(account.get("username", "")).lower() != "thebusinessreveal" or not ig.isdecimal():
+        raise legacy.PublishError("Instagram Login token must belong to @thebusinessreveal")
+    quota = api.request("GET", f"{ig}/content_publishing_limit",
+                        {"fields": "quota_usage,config"})
+    if not quota.get("data"):
+        raise legacy.PublishError("Instagram did not return the content publishing quota")
+    return ig
 
 
 def publish_story(item, slot, state, caption):
-    repo, api, ig = load_config()
+    repo, api = load_config()
+    ig = verify_instagram_account(api)
     key = sha256(item["url"].encode()).hexdigest()[:16]
     files = render(item, ROOT / "assets" / "news" / key)
     rev = commit(files, f"Stage news carousel {key}")
@@ -269,11 +282,9 @@ def main():
     p.add_argument("--out", default="news-preview")
     args = p.parse_args()
     if args.check_meta:
-        _, api, ig = load_config()
-        record = api.request("GET", ig, {"fields": "id,username"})
-        if str(record.get("id")) != ig:
-            raise legacy.PublishError("Unexpected Instagram account returned")
-        print(f"Meta read access verified for @{record.get('username', '(unknown)')}; nothing published")
+        _, api = load_config()
+        verify_instagram_account(api)
+        print("Instagram identity and publishing-limit access verified for @thebusinessreveal; nothing published")
         return 0
     now = datetime.now(timezone.utc)
     slot = eligible_slot(now)

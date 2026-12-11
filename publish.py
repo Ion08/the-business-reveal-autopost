@@ -78,9 +78,10 @@ def verify_media_urls(urls: list[str]) -> None:
 
 
 class GraphAPI:
-    def __init__(self, token: str, version: str = "v26.0") -> None:
+    def __init__(self, token: str, version: str = "v26.0", *, instagram_login: bool = False) -> None:
         self.token = token
-        self.base = f"https://graph.facebook.com/{version}"
+        host = "graph.instagram.com" if instagram_login else "graph.facebook.com"
+        self.base = f"https://{host}/{version}"
 
     def request(self, method: str, path: str, params: dict | None = None) -> dict:
         url = f"{self.base}/{path.lstrip('/')}"
