@@ -1,0 +1,23 @@
+name: Publish two approved Business Reveal drafts
+on:
+  push:
+    branches: [publish-approved-20261211]
+    paths: [approved-20261211/GO]
+permissions:
+  contents: read
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  approved-batch:
+    if: github.run_attempt == 1 && github.repository == 'Ion08/the-business-reveal-autopost'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: approved-20261211
+      - run: python3 approved-20261211/publish_once.py
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
