@@ -1,5 +1,7 @@
 name: The Business Reveal - fresh news
 on:
+  pull_request:
+    paths: [.github/workflows/news.yml, news.py, publish.py, tests/test_news.py, requirements-news.txt]
   push:
     branches: [main]
     paths: [.github/workflows/news.yml, news.py, requirements-news.txt]
@@ -20,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview')
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -50,8 +52,7 @@ jobs:
       - run: python -m pip install -r requirements-news.txt
       - run: python news.py --check-meta
         env:
-          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
   publish:
     if: github.event_name == 'schedule' && vars.NEWS_PUBLISH_ENABLED == 'true'
     permissions:
@@ -69,5 +70,4 @@ jobs:
       - run: python news.py --live
         env:
           NEWS_PUBLISH_ENABLED: ${{ vars.NEWS_PUBLISH_ENABLED }}
-          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
