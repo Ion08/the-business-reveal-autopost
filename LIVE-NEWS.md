@@ -1,0 +1,7 @@
+# The Business Reveal: live news
+- GitHub schedules 09:05, 14:05 and 19:05 Europe/Chisinau. A job delayed past minute 25 skips, and missed slots are not backfilled.
+- Official public RSS feeds supply fresh source links and headlines. The publisher scores business stakes and recency, excludes routine product press and repeated stories, and leaves a slot empty when nothing qualifies. The pilot is English, with five original graphics; questions are clearly separated from sourced facts.
+- GitHub Actions > The Business Reveal - fresh news > Run workflow: preview generates an artifact, and check-meta performs a GET on the configured Instagram account. Neither posts. The GET establishes token and account read access, not publish permission.
+- Before enabling: turn off the legacy cron-job.org task, review a preview, and verify the Meta account. In Actions variables set NEWS_PUBLISH_ENABLED=true. Existing META_PAGE_ACCESS_TOKEN and META_IG_USER_ID secrets are used; no new credentials are needed. The October publisher remains intact. Disable the new variable to stop future live runs.
+- The workflow uploads generated JPEGs by committing them before invoking Meta, and stores dedupe/attempt state in data/news-state.json. After an ambiguous Meta attempt, verify Instagram manually before resolving the record; never blindly retry. Move media to object storage if the pilot takes off to avoid growing Git history indefinitely.
+- GitHub's scheduled jobs can be delayed or suspended after inactivity. Check Actions and the latest published media ID after rollout.

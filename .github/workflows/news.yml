@@ -1,0 +1,73 @@
+name: The Business Reveal - fresh news
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/news.yml, news.py, requirements-news.txt]
+  schedule:
+    - cron: "5 9,14,19 * * *"
+      timezone: "Europe/Chisinau"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Preview or check Meta read access (neither publishes)"
+        type: choice
+        options: [preview, check-meta]
+        default: preview
+permissions:
+  contents: read
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-news.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python news.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: business-reveal-preview
+          path: news-preview/
+          if-no-files-found: ignore
+  meta:
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'check-meta'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-news.txt
+      - run: python news.py --check-meta
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+  publish:
+    if: github.event_name == 'schedule' && vars.NEWS_PUBLISH_ENABLED == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-news.txt
+      - run: python news.py --live
+        env:
+          NEWS_PUBLISH_ENABLED: ${{ vars.NEWS_PUBLISH_ENABLED }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
