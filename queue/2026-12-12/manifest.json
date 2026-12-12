@@ -1,0 +1,71 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "caption": "You tap a Visa card. Who gave you the card? Usually a bank or other issuer, not Visa. Visa runs the network that helps route the transaction between the merchant’s side and the issuer. That’s why the name on the card and the company that lends you the money aren’t necessarily the same.\n\nSources: https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+    ],
+    "fact_checked": "2026-12-12",
+    "assets": {
+      "visa.mp4": "d12357c7d7a014303ef6522ba48a6a753542d3b3a523e411a535518142531dad"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "carousel",
+    "caption": "Oracle says it will report fiscal Q2 2027 results after the U.S. market closes on Monday, Dec. 14. The number I’d look at first: cloud infrastructure growth. The financing behind new data centers is worth reading alongside it. Those are things to look for, not results already announced.\n\nSources: https://s23.q4cdn.com/440135859/files/content_files/Earnings-Date-Announcement-Q2FY27-final.pdf · https://www.reuters.com/business/wall-st-week-ahead-investors-seek-balm-in-tech-earnings-after-rocky-week-2026-12-11/",
+    "sources": [
+      "https://s23.q4cdn.com/440135859/files/content_files/Earnings-Date-Announcement-Q2FY27-final.pdf",
+      "https://www.reuters.com/business/wall-st-week-ahead-investors-seek-balm-in-tech-earnings-after-rocky-week-2026-12-11/"
+    ],
+    "fact_checked": "2026-12-12",
+    "assets": {
+      "Oracle-01.jpg": "22dc882b1a044335233ac1470e1283392e74ac54dd2686546133dd4c7db929d5",
+      "Oracle-02.jpg": "f7bd073675ececc63b1850dc991afcea0e9a8ca0667b3229864962e7663e7e7b",
+      "Oracle-03.jpg": "f416cbd85d08bf3b7297b4477c1aba72186661388925922084f4ec8da1d2e904"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "carousel",
+    "caption": "Booking a weekend away moves more money through Airbnb than Airbnb keeps. In 2025 it reported $91.3 billion in gross booking value and $12.2 billion in revenue. The first counts booking value, including items like host earnings and taxes. Airbnb’s revenue comes from service fees, net of incentives and refunds. The two totals aren’t interchangeable.\n\nSources: https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm"
+    ],
+    "fact_checked": "2026-12-12",
+    "assets": {
+      "Airbnb-01.jpg": "a877b46ca2d62024534aef774228e362de897dd0a45173ec04267ce418c93038",
+      "Airbnb-02.jpg": "d83f70867858cab1ce2fdb31ca231e388374591afff1a90307e6076ebc86c116",
+      "Airbnb-03.jpg": "fa7521fc0b0a1deeadd18070a503f2133d4389a2c42196cbc0cfe13be3db6ca1"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "Playing a song doesn’t send a fixed amount straight to the singer. Spotify says it pays rights holders based on their share of streams, and what reaches the artist depends on their agreements. The company reported more than $11 billion in payouts to the music industry in 2025. That’s an industry total, not a flat per-play rate or a claim that $11 billion went directly to performers.\n\nSources: https://loudandclear.byspotify.com/faqs/i-heard-spotify-pays-a-fraction-of-a-penny-per-stream-is-that-true/ · https://www.sec.gov/Archives/edgar/data/1639920/000114036126004482/ef20065075_ex99-1.htm",
+    "sources": [
+      "https://loudandclear.byspotify.com/faqs/i-heard-spotify-pays-a-fraction-of-a-penny-per-stream-is-that-true/",
+      "https://www.sec.gov/Archives/edgar/data/1639920/000114036126004482/ef20065075_ex99-1.htm"
+    ],
+    "fact_checked": "2026-12-12",
+    "assets": {
+      "spotify.mp4": "4d17af6bc20495aed1d413ab125184b5725a1f90bbc9f46eb68a171cb5369595"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "carousel",
+    "caption": "Ferrari shipped 13,640 cars in 2025, 112 fewer than in 2024. Yet its net revenue rose 7% to €7.15 billion. Ferrari credits the mix of models it sold, customer personalizations and contributions from businesses like sponsorships. Selling more cars wasn’t the only way to grow.\n\nSources: https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm · https://www.sec.gov/Archives/edgar/data/1648416/000164841626000018/fnvfy2025results.htm",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000024/race-20251231.htm",
+      "https://www.sec.gov/Archives/edgar/data/1648416/000164841626000018/fnvfy2025results.htm"
+    ],
+    "fact_checked": "2026-12-12",
+    "assets": {
+      "Ferrari-01.jpg": "6051fe9c35a190d2574f2695425b25d2cdb21b555649dd10a9752d74e125e05c",
+      "Ferrari-02.jpg": "1d3b2570a5f94c6d6c2faa6de09f48e0d447987693ac42e0e811ec5903196afd",
+      "Ferrari-03.jpg": "79d55077edd12825d99470b613189ca9d23fa592f69688983c2243fe90a1d650"
+    }
+  }
+]

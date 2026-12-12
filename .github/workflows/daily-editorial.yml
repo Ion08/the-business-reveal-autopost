@@ -1,0 +1,33 @@
+name: Publish The Business Reveal editorial queue
+on:
+  schedule:
+    - cron: '35 11,13,15,17,19 * * *'
+      timezone: Europe/Chisinau
+  push:
+    branches: [main]
+    paths: ['queue/**', 'editorial_publish.py', '.github/workflows/daily-editorial.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  editorial:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify staging and publishing access
+        if: github.event_name == 'push'
+        run: python3 editorial_publish.py --check
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      - name: Publish one due item
+        if: github.event_name == 'schedule'
+        run: python3 editorial_publish.py --scheduled
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          EDITORIAL_CRON: ${{ github.event.schedule }}
