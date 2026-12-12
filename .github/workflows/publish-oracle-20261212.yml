@@ -1,0 +1,36 @@
+name: Recover Dec 12 Oracle carousel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-oracle-20261212.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the requested Oracle carousel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-12"
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit("This post was authorized only for Dec 12, Chișinău time")
+          post = next(p for p in publisher.validate(day) if p["slot"] == 1)
+          if post["kind"] != "carousel" or post["assets"] != {"Oracle-01.jpg":"22dc882b1a044335233ac1470e1283392e74ac54dd2686546133dd4c7db929d5","Oracle-02.jpg":"f7bd073675ececc63b1850dc991afcea0e9a8ca0667b3229864962e7663e7e7b","Oracle-03.jpg":"f416cbd85d08bf3b7297b4477c1aba72186661388925922084f4ec8da1d2e904"}:
+              raise SystemExit("Unexpected asset; no publication attempted")
+          revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          publisher.publish(day, post, revision)
+          PY
