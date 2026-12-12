@@ -1,0 +1,36 @@
+name: Recover Dec 12 Visa Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-visa-20261212.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the authorized Visa Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-12"
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit("Recovery was authorized only for Dec 12, Chișinău time")
+          post = next(p for p in publisher.validate(day) if p["slot"] == 0)
+          if post["kind"] != "reel" or post["assets"] != {"visa.mp4": "d12357c7d7a014303ef6522ba48a6a753542d3b3a523e411a535518142531dad"}:
+              raise SystemExit("Unexpected asset; no publication attempted")
+          revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          publisher.publish(day, post, revision)
+          PY
