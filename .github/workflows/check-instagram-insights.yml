@@ -1,0 +1,52 @@
+name: Check Instagram insights access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-instagram-insights.yml']
+permissions:
+  contents: read
+jobs:
+  verify-read-access:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check read-only insights on a known Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import re
+          from editorial_publish import req, IG, ACCOUNT
+          try:
+              me = req("GET", "me", {"fields": "user_id,username"})
+              if str(me.get("user_id") or me.get("id")) != IG or me.get("username") != ACCOUNT:
+                  raise ValueError("account_mismatch")
+              media = req("GET", "18130362268905537", {"fields": "id,media_product_type"})
+              if media.get("media_product_type") != "REELS":
+                  raise ValueError("media_mismatch")
+          except Exception:
+              print("ACCOUNT_OR_MEDIA_CHECK_FAILED")
+              raise SystemExit(1) from None
+
+          confirmed = set()
+          for metric in ("views", "reach", "shares", "saved", "ig_reels_avg_watch_time"):
+              try:
+                  result = req("GET", "18130362268905537/insights", {"metric": metric})
+              except Exception as e:
+                  match = re.match(r"Meta HTTP (\d+), code (\d+), subcode (\d+|None):", str(e))
+                  print(f"{metric}: UNAVAILABLE" + (" HTTP/code/subcode=" + "/".join(match.groups()) if match else ""))
+                  continue
+              if any(m.get("name") == metric and m.get("values") for m in result.get("data", [])):
+                  confirmed.add(metric)
+                  print(f"{metric}: AVAILABLE")
+              else:
+                  print(f"{metric}: NO_VALUES")
+          if "reach" not in confirmed or not confirmed.intersection(("ig_reels_avg_watch_time", "shares", "saved")):
+              raise SystemExit("Could not confirm access to actionable Reel insights.")
+          print("INSIGHTS_ACCESS_CONFIRMED; no counts exported.")
+          PY
