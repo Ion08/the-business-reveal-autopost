@@ -1,0 +1,136 @@
+name: Save private Instagram insights
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: private-instagram-insights
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Snapshot aggregate metrics to verified private repository
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSIGHTS_STORAGE_TOKEN: ${{ secrets.INSIGHTS_STORAGE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timedelta, timezone
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          from editorial_publish import req, IG, ACCOUNT, TZ
+
+          DEST = 'Ion08/analitcsbussinessreveal'
+          DEST_ID = 1495210669
+          CREDENTIAL = os.environ.get('INSIGHTS_STORAGE_TOKEN', '').strip()
+          BASE = ('views', 'reach', 'shares', 'saved', 'likes', 'comments')
+
+          def git(verb, edge='', data=None, missing=False):
+              url = f'https://api.github.com/repos/{DEST}{edge}'
+              request = Request(url, method=verb, data=json.dumps(data).encode() if data is not None else None,
+                                headers={'Authorization': 'Bearer '+CREDENTIAL, 'Accept': 'application/vnd.github+json',
+                                         'Content-Type': 'application/json', 'User-Agent': 'PrivateInstagramInsights/1.0'})
+              try:
+                  with urlopen(request, timeout=25) as response:
+                      return json.load(response)
+              except HTTPError as e:
+                  if missing and e.code == 404:
+                      return None
+                  raise RuntimeError(f'GitHub HTTP {e.code}') from None
+
+          def check_destination():
+              repo = git('GET')
+              if not (repo.get('private') is True and repo.get('visibility') == 'private' and
+                      str(repo.get('full_name', '')).casefold() == DEST.casefold() and
+                      repo.get('default_branch') == 'main' and repo.get('id') == DEST_ID):
+                  raise ValueError('Unexpected storage destination')
+
+          def values(result, allowed):
+              out = {}
+              for metric in result.get('data', []):
+                  name = metric.get('name')
+                  if name not in allowed:
+                      continue
+                  groups = metric.get('values') or []
+                  val = (groups[0] if groups else metric.get('total_value') or {}).get('value')
+                  if type(val) in (int, float) and val >= 0:
+                      out[name] = val
+              return out
+
+          def read_one(m):
+              is_reel = m['media_product_type'] == 'REELS'
+              fields = BASE + (('ig_reels_avg_watch_time', 'ig_reels_video_view_total_time') if is_reel else ())
+              try:
+                  data = values(req('GET', m['id']+'/insights', {'metric': ','.join(fields)}), fields)
+              except Exception:
+                  data = {}
+                  for field in fields:
+                      try:
+                          data.update(values(req('GET', m['id']+'/insights', {'metric': field}), (field,)))
+                      except Exception:
+                          continue
+              return {**m, 'metrics': data}
+
+          def main():
+              if not CREDENTIAL:
+                  print('Private analytics storage has not been connected; nothing collected or exported.')
+                  raise SystemExit(1)
+              check_destination()
+              now = datetime.now(timezone.utc)
+              day = now.astimezone(TZ).date()
+              path = '/contents/snapshots/' + day.isoformat() + '.json'
+              if git('GET', path, missing=True) is not None:
+                  print('Snapshot already exists; left unchanged.')
+                  return
+              me = req('GET', 'me', {'fields': 'user_id,username'})
+              if str(me.get('user_id') or me.get('id')) != IG or me.get('username') != ACCOUNT:
+                  raise ValueError('Wrong Instagram account')
+              media = []
+              after = None
+              for _ in range(4):
+                  args = {'fields': 'id,media_type,media_product_type,permalink,timestamp', 'limit': 50}
+                  if after:
+                      args['after'] = after
+                  page = req('GET', IG+'/media', args)
+                  for m in page.get('data', []):
+                      if not re.fullmatch(r'[0-9]+', str(m.get('id'))) or m.get('media_product_type') not in ('REELS','FEED'):
+                          continue
+                      ts = datetime.fromisoformat(m['timestamp'].replace('Z','+00:00'))
+                      if ts >= now - timedelta(days=15):
+                          media.append({k:m[k] for k in ('id','media_type','media_product_type','permalink','timestamp') if k in m})
+                  paging = page.get('paging') or {}
+                  after = (paging.get('cursors') or {}).get('after') if paging.get('next') else None
+                  if not after:
+                      break
+              unique = {m['id']:m for m in media}
+              with ThreadPoolExecutor(max_workers=4) as pool:
+                  rows = list(pool.map(read_one, unique.values()))
+              if not any(row['metrics'] for row in rows):
+                  raise RuntimeError('No actionable Insights values')
+              body = json.dumps({'schema':1, 'account':ACCOUNT, 'sampled_at':now.isoformat(), 'media':rows}, indent=2)
+              check_destination()
+              git('PUT', path, {'message':'Save daily Instagram insights snapshot', 'branch':'main',
+                                  'content':base64.b64encode(body.encode()).decode()})
+              check_destination()
+              saved = git('GET', path)
+              if base64.b64decode(saved.get('content', '')) != body.encode():
+                  raise ValueError('Snapshot readback did not match')
+              print('Private snapshot saved. No metric values exported to this workflow log.')
+
+          try:
+              main()
+          except Exception as e:
+              msg = str(e)
+              print(msg if re.fullmatch(r'GitHub HTTP [0-9]+', msg) else 'Collection failed before verification; inspect connection settings.')
+              raise SystemExit(1) from None
+          PY
