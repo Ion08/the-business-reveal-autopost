@@ -1,6 +1,9 @@
 name: Save private Instagram insights
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/private-instagram-insights.yml']
   schedule:
     - cron: '47 18 * * *'
 permissions:
