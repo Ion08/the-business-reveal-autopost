@@ -1,0 +1,54 @@
+name: Publish Michelin Workbench Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-michelin-workbench-20261213.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish-michelin-workbench:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the Michelin workbench Reel and verify its Instagram permalink
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          ASSET_REVISION: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          import editorial_publish as publisher
+
+          day = '2026-12-13'
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit('This one-time publication is for December 13 only.')
+          name = 'Michelin-The-Seven-Franc-Shim.mp4'
+          file = Path('queue') / day / name
+          expected_hash = '192c81ce6051d1c8acc3a9880d8e199f8e90fdd840a65466e109f3ba85023a48'
+          if not file.is_file() or not (0 < file.stat().st_size <= 12_000_000) or hashlib.sha256(file.read_bytes()).hexdigest() != expected_hash:
+              raise SystemExit('Reel failed its final integrity check. No publication attempted.')
+          source = 'https://guide.michelin.com/kr/en/article/features/history-michelin-guide'
+          post = {
+              'kind': 'reel',
+              'slot': 'michelin-seven-franc-shim',
+              'assets': {name: expected_hash},
+              'caption': (
+                  'Would you pay seven francs for a workbench shim?\n\n'
+                  'In 1900, Michelin handed out a free guide to give motorists more reasons to drive. '
+                  'More trips meant more reasons to buy tires. Michelin says André later saw copies holding up '
+                  'a garage workbench. In 1920, the guide went on sale for seven francs.\n\n'
+                  'The garage dialogue is dramatized. Source: ' + source
+              ),
+          }
+          publisher.publish(day, post, os.environ['ASSET_REVISION'])
+          PY
