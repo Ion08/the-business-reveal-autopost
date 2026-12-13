@@ -1,0 +1,28 @@
+[
+  {
+    "slot": "lego-stud-and-tube",
+    "kind": "reel",
+    "fact_checked": "2026-12-13",
+    "sources": [
+      "https://www.lego.com/en-us/history/articles/d-the-stud-and-tube-principle",
+      "https://www.lego.com/cdn/cs/aboutus/assets/blt4ee78e0776fce92f/LEGO_Company_Profile.pdf#page=15"
+    ],
+    "assets": {
+      "LEGO-Why-The-Bricks-Grip.mp4": "65eef0e0f27ad351a47a84060d838b190ad40877a30e6f0e530a87726c3ebf77"
+    },
+    "caption": "The tower kept falling. The fix was underneath the brick.\n\nEarly LEGO bricks were hollow. In 1958, LEGO filed a patent for a design with tubes underneath. The studs fit between the tubes and the walls, so two bricks grip instead of just stacking. LEGO says bricks made since 1958 still fit with bricks made today.\n\nOriginal animated dramatization. Sources:\nhttps://www.lego.com/en-us/history/articles/d-the-stud-and-tube-principle\nhttps://www.lego.com/cdn/cs/aboutus/assets/blt4ee78e0776fce92f/LEGO_Company_Profile.pdf#page=15"
+  },
+  {
+    "slot": "lego-ideas-typewriter",
+    "kind": "reel",
+    "fact_checked": "2026-12-13",
+    "sources": [
+      "https://ideas.lego.com/agree_policies",
+      "https://www.lego.com/en-us/aboutus/news/2021/june/lego-typewriter"
+    ],
+    "assets": {
+      "LEGO-From-Fan-To-Typewriter.mp4": "5b4d5d6296acb31bf9d781a01fbc9cfc8bd9ba66b91fa4c7f7fd471d52375903"
+    },
+    "caption": "10,000 supporters didn’t get him a LEGO deal. They got him a review.\n\nSteve Guinness submitted a working brick-built typewriter to LEGO Ideas. Fans backed it, LEGO selected it, and the finished set’s carriage moves when you press a key.\n\nWhat would you submit?\n\nOriginal animated dramatization. Sources:\nhttps://ideas.lego.com/agree_policies\nhttps://www.lego.com/en-us/aboutus/news/2021/june/lego-typewriter"
+  }
+]

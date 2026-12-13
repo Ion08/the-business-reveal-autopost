@@ -1,0 +1,72 @@
+name: Publish two LEGO editorial Reels
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-lego-20261213.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish-lego:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and publish only the two approved LEGO Reels
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import subprocess
+          from datetime import datetime
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import editorial_publish as publisher
+
+          day = '2026-12-13'
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit('These two Reels were authorized only for December 13.')
+          directory = Path('queue') / day
+          bundle = directory / 'lego-two-reels.json'
+          if hashlib.sha256(bundle.read_bytes()).hexdigest() != 'f8b58ee84173fdcfaa2d880216848372d2d775e422a74c86c918e6435dd5ac63':
+              raise SystemExit('Release record hash changed; nothing published.')
+          expected = {
+              'lego-stud-and-tube': 'LEGO-Why-The-Bricks-Grip.mp4',
+              'lego-ideas-typewriter': 'LEGO-From-Fan-To-Typewriter.mp4',
+          }
+          posts = json.loads(bundle.read_text())
+          if len(posts) != 2 or [x['slot'] for x in posts] != list(expected):
+              raise SystemExit('Unexpected release scope.')
+          for p in posts:
+              name = expected[p['slot']]
+              file = directory / name
+              if p['kind'] != 'reel' or p['fact_checked'] != day or not p['caption'].strip() or len(p['caption']) > 2200:
+                  raise SystemExit('Wrong media type, fact-check date, or caption.')
+              if not p['sources'] or any(urlparse(x).scheme != 'https' or (urlparse(x).hostname or '') not in ('www.lego.com','ideas.lego.com','lego.com') for x in p['sources']):
+                  raise SystemExit('Verified LEGO sources are required.')
+              if not file.is_file() or not 0 < file.stat().st_size <= 10_000_000:
+                  raise SystemExit('Missing media or unexpected file size.')
+              if p['assets'] != {name: hashlib.sha256(file.read_bytes()).hexdigest()}:
+                  raise SystemExit('Staged video differs from the reviewed render.')
+          if len({p['caption'] for p in posts}) != 2:
+              raise SystemExit('Duplicate caption.')
+          revision = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+          publisher.account()
+          publisher.get_urls(day, posts, revision)
+          errors = []
+          for p in posts:
+              try:
+                  publisher.publish(day, p, revision)
+              except Exception as e:
+                  errors.append(p['slot'])
+                  print(f"FAILED {p['slot']}: {type(e).__name__}", flush=True)
+          if errors:
+              raise SystemExit('Unverified items: ' + ', '.join(errors))
+          PY
