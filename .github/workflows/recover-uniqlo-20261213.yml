@@ -1,0 +1,48 @@
+name: Recover Dec 13 UNIQLO carousel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-uniqlo-20261213.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the Dec 13 UNIQLO carousel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-13"
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit("This post was authorized only for Dec 13, Chișinău time")
+          expected = {"4":{"uniqlo-01.jpg":"23adeee02f349e3c26f22342b53f0bee320323019bd4b6accce0c999ba47863a","uniqlo-02.jpg":"210aca0e61e3b3cc98fe5ac1abb112e957233d39f0fe43191d7ec9062393df1f","uniqlo-03.jpg":"83c8386975a0d4c5c9d2019f46b8b21486eadcc98ba614d3f605858c6863aefa"}}
+          queue = {str(p["slot"]): p for p in publisher.validate(day)}
+          for slot, assets in expected.items():
+              if queue[slot]["kind"] != "carousel" or queue[slot]["assets"] != assets:
+                  raise SystemExit("Unexpected asset; no publication attempted")
+          failures = []
+          for slot in expected:
+              revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              try:
+                  publisher.publish(day, queue[slot], revision)
+              except Exception as exc:
+                  print(f"Slot {slot}: {type(exc).__name__}", flush=True)
+                  failures.append(slot)
+                  if subprocess.check_output(["git", "status", "--porcelain", "--", "data/editorial-state.json"], text=True).strip():
+                      break
+          if failures:
+              raise SystemExit("Unverified publishing slots: " + ", ".join(failures))
+          PY
