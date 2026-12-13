@@ -90,7 +90,7 @@ const Stage=()=>{
  cam.fov=fov;cam.position.set(camx+.62*Math.sin(p*1.3),camy-.25*p,set===1?d.car.position.z+camz:camz-.45*p);
  cam.lookAt(V(set===1?0:i===2||i===6?1.3:i===7?.35:i===9?.85:i===5?-.30:x+.12,targetY,set===1?d.car.position.z:0));
  cam.updateProjectionMatrix();
- return <primitive object={d.root} dispose={null}/>;
+ return React.createElement('primitive', {object:d.root, dispose:null});
 };
 export function Town(){
  const f=useCurrentFrame(), i=current(f);

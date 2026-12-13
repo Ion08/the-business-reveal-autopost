@@ -1,0 +1,53 @@
+name: Publish In This Town Michelin Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-michelin-20261213.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish-michelin:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the single authorized Michelin Reel and verify its permalink
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          from datetime import datetime
+          from pathlib import Path
+          import editorial_publish as publisher
+
+          day = '2026-12-13'
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit('This one-time publication is for December 13 only.')
+          name = 'Michelin-In-This-Town.mp4'
+          file = Path('queue') / day / name
+          expected_hash = 'a5a1547a61af55110fef18dc0406538b35766be1c34b5a76c4696aee7d2d52c0'
+          if not file.is_file() or not (0 < file.stat().st_size <= 12_000_000) or hashlib.sha256(file.read_bytes()).hexdigest() != expected_hash:
+              raise SystemExit('Reel failed its final integrity check. No publication attempted.')
+          source = 'https://guide.michelin.com/kr/en/article/features/history-michelin-guide'
+          post = {
+              'kind':'reel',
+              'slot':'michelin-in-this-town',
+              'assets':{name:expected_hash},
+              'caption': (
+                  'A tire shop gives you a free dinner guide. What’s the catch?\n\n'
+                  'In 1900, Michelin gave drivers a guide full of practical road information and places to eat. '
+                  'More reasons to drive meant more demand for tires. The guide started awarding restaurant stars in 1926.\n\n'
+                  'Original animated story based on the history of the Michelin Guide. Source: ' + source
+              ),
+          }
+          revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          publisher.publish(day, post, revision)
+          PY
