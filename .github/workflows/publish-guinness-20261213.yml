@@ -1,0 +1,52 @@
+name: Publish In This Town Guinness Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-guinness-20261213.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish-guinness:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the single authorized Guinness Reel and verify its permalink
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          from datetime import datetime
+          from pathlib import Path
+          import editorial_publish as publisher
+
+          day = '2026-12-13'
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit('This one-time publication is for December 13 only.')
+          name = 'Guinness-In-This-Town.mp4'
+          file = Path('queue') / day / name
+          expected_hash = '6470f49a16e571beca4deec1e58d2af07551083fcc521ada700a131238b18bb0'
+          if not file.is_file() or not (0 < file.stat().st_size <= 12_000_000) or hashlib.sha256(file.read_bytes()).hexdigest() != expected_hash:
+              raise SystemExit('Reel failed its final integrity check. No publication attempted.')
+          source = 'https://www.guinnessworldrecords.com/news/2022/9/why-was-the-guinness-world-records-book-first-published-714607'
+          post = {
+              'kind':'reel',
+              'slot':'guinness-in-this-town',
+              'assets':{name:expected_hash},
+              'caption': (
+                  'Why did a beer company make a book about the world’s tallest people and fastest cars?\n\n'
+                  'A debate over Europe’s fastest game bird gave the head of Guinness an idea: make a book of facts to settle arguments in pubs. The first edition came out in 1955. And the bird Guinness eventually credited? The red-breasted merganser.\n\n'
+                  'Original animated dramatization. Source: ' + source
+              ),
+          }
+          revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          publisher.publish(day, post, revision)
+          PY
