@@ -1,0 +1,69 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "caption": "Three people in one car. Is that one Uber trip or three? In Uber’s Q3 2026 reporting example, an UberX ride with three passengers counts as one Trip. On UberX Share, three paying riders count as three. And Uber’s 4.1 billion Trips that quarter also includes deliveries. It’s not a count of cars. Illustrated dramatization.\n\nSources: https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Third-Quarter-2026/default.aspx",
+    "sources": [
+      "https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Third-Quarter-2026/default.aspx"
+    ],
+    "fact_checked": "2026-12-13",
+    "assets": {
+      "uber-reel.mp4": "c9233553acac376a3c7b456d0dbe6ae84ad76e92249fb16e16c6085f08459e54"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "carousel",
+    "caption": "The AI chip company you don’t see on the box. In its December 9 release, Broadcom said Q4 FY2026 AI semiconductor revenue was $22.3 billion, up 245% year over year. Total Broadcom revenue for the quarter was $35.4 billion. That’s about 63 cents of every revenue dollar from AI chips that quarter. Revenue, not profit.\n\nSources: https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    ],
+    "fact_checked": "2026-12-13",
+    "assets": {
+      "broadcom-01.jpg": "f06031451ce61b380270d88bae53c5edcb5302bd30adb79ba695a6b6baec1179",
+      "broadcom-02.jpg": "189623f196d2b5a2413302a09d9a27e88bb595ca1f6d3ee1a3514bb2de7169ec",
+      "broadcom-03.jpg": "963701c0b07056dd94b4fcace6d5af591d28aacb2bfa88c7744def2309a8c03f"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "carousel",
+    "caption": "Shoppers spent $18.1 billion with Shopify merchants over the 2026 Black Friday–Cyber Monday period, up 24% year over year, according to Shopify. That’s the tracked value of merchant sales, not what Shopify itself earned. Shopify also reported that more than 25,500 entrepreneurs made their first sale.\n\nSources: https://www.shopify.com/news/bfcm-data-2026",
+    "sources": [
+      "https://www.shopify.com/news/bfcm-data-2026"
+    ],
+    "fact_checked": "2026-12-13",
+    "assets": {
+      "shopify-01.jpg": "004b26e2f2f3d871748276cbb2214c20ef4a9e0887fc3df3cd8891a4d6838c09",
+      "shopify-02.jpg": "c66554d072f7aa033c44f5a3389b06e68703e8a764ff968ae1c331c79164ba4d",
+      "shopify-03.jpg": "e1773c4688753d7964a81e9b35b0666dbda1ca13192b8198e9609e5adf9386d9"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "The IKEA side-table idea that changed what a delivery truck could carry. IKEA traces one of its early flat-pack designs to the LÖVET: remove the legs so it can ship flat. Flatter boxes take up less space, and the customer does the assembly. Illustrated dramatization.\n\nSources: https://www.ikea.com/es/en/this-is-ikea/about-us/our-heritage-pubad29a981/ | https://www.ikea.com/lt/en/this-is-ikea/about-us/key-milestones-in-the-history-of-ikea-pub99ae36c0/",
+    "sources": [
+      "https://www.ikea.com/es/en/this-is-ikea/about-us/our-heritage-pubad29a981/",
+      "https://www.ikea.com/lt/en/this-is-ikea/about-us/key-milestones-in-the-history-of-ikea-pub99ae36c0/"
+    ],
+    "fact_checked": "2026-12-13",
+    "assets": {
+      "ikea-reel.mp4": "d8a969b22e337e7c8d9fdba1f10d57800ce0cfc40e8766c75e477814c39224fd"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "carousel",
+    "caption": "UNIQLO International generated ¥2.41 trillion in FY2026 revenue, up 26.2% year over year, per parent Fast Retailing. That is UNIQLO’s international segment, not the group total. It was a little over twice the FY2022 figure of ¥1.12 trillion. Figures are in Japanese yen; revenue is not profit.\n\nSources: https://www.fastretailing.com/eng/ir/financial/segment_5yrs.html",
+    "sources": [
+      "https://www.fastretailing.com/eng/ir/financial/segment_5yrs.html"
+    ],
+    "fact_checked": "2026-12-13",
+    "assets": {
+      "uniqlo-01.jpg": "23adeee02f349e3c26f22342b53f0bee320323019bd4b6accce0c999ba47863a",
+      "uniqlo-02.jpg": "210aca0e61e3b3cc98fe5ac1abb112e957233d39f0fe43191d7ec9062393df1f",
+      "uniqlo-03.jpg": "83c8386975a0d4c5c9d2019f46b8b21486eadcc98ba614d3f605858c6863aefa"
+    }
+  }
+]
