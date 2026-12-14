@@ -42,6 +42,20 @@
     }
   },
   {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "Before Play-Doh was a toy, it was sold as wallpaper cleaner. The putty picked up soot. As homes moved away from coal heat, demand for the cleaner fell. Kids found another use for it, and by 1956 the cleaner had become Play-Doh. Characters and dialogue are dramatized.\n\nSources: https://www.museumofplay.org/blog/the-history-of-play-doh-good-clean-fun/ | https://www.thehenryford.org/collections/explore/articles/accidental-toy-inventions | https://corp.hasbro.com/news-releases/news-release-details/hasbro-celebrates-first-ever-world-play-doh-day-september-16",
+    "sources": [
+      "https://www.museumofplay.org/blog/the-history-of-play-doh-good-clean-fun/",
+      "https://www.thehenryford.org/collections/explore/articles/accidental-toy-inventions",
+      "https://corp.hasbro.com/news-releases/news-release-details/hasbro-celebrates-first-ever-world-play-doh-day-september-16"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "playdoh-master-reel.mp4": "c1875d2c3474bd4fa1ed5c9cf3fcc25cd9d2ae974311f8865f83f285fb18e832"
+    }
+  },
+  {
     "slot": 4,
     "kind": "carousel",
     "caption": "An evergreen oddity from Volkswagen: the company made currywurst for its workers in Wolfsburg starting in 1973. It even gave the sausage a reference number in its internal order system: 199 398 500 A.\n\nSources: https://www.volkswagen-newsroom.com/en/publications/more/mission-maximum-180/download | https://www.mag.autocar.co.uk/car-news/consumer/change-wurst-vw-puts-best-selling-sausage-supermarkets",
