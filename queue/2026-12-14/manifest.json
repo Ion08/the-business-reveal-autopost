@@ -1,0 +1,72 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "caption": "UPS traces its roots to a $100 loan and a Seattle basement. In 1907, Claude Ryan and Jim Casey founded the American Messenger Company. It was a messenger service before it became UPS. The dialogue is a dramatization.\n\nSources: https://about.ups.com/us/en/our-company/our-history.html",
+    "sources": [
+      "https://about.ups.com/us/en/our-company/our-history.html"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "ups-reel.mp4": "9469209c5d960b1ce942ff188489ed0d22f5cb848408852030c49066100957fc"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "carousel",
+    "caption": "Costco booked $1.412 billion in membership fees in the 12 weeks ended Nov. 22, 2026, up from $1.329 billion a year earlier. That’s about 6.2% growth. Net sales were $74.355 billion, separate from membership fees. Fees are revenue, not profit.\n\nSources: https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx | https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
+    "sources": [
+      "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx",
+      "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "costco-01.jpg": "5ef1a943b4fd1fc76d86927b96673bfc0f0b115513ba2a73680dc56efc0a9072",
+      "costco-02.jpg": "944a54709d1a53656edfe3c0399e66285a06ce73a7efef0381659ae767661786",
+      "costco-03.jpg": "9896e07e24b0c49e7074d56a5a204a69e3506568c2cb9ce5f077822ffe31c905"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "carousel",
+    "caption": "Adobe reported $6.87 billion in fourth-quarter FY2026 revenue, up 11% year over year. The full fiscal year reached $26.64 billion in revenue, up 12%. The figures are sales, not profit. Adobe reported these results on Dec. 9.\n\nSources: https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf | https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+    "sources": [
+      "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf",
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "adobe-01.jpg": "950b08c1343355c3331f79e0f495029dd7cdfc2df1680bd0033a3b7ec5de9dbb",
+      "adobe-02.jpg": "0041b102fb94289bb8cde7f79c31b9e2c873ac21e1da8cefa59fc8b262bc4509",
+      "adobe-03.jpg": "7405d9c5ca760af34ce1ac3f01b55266b49cdb06fe78fd5abfdf821717b8a025"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "Before Play-Doh was a toy, the compound was sold as wallpaper cleaner. It was meant to pick up soot. Kids found another use for it, and by 1956 the cleaner had been repurposed as Play-Doh. The dialogue is a dramatization.\n\nSources: https://www.museumofplay.org/toys/play-doh/ | https://www.thehenryford.org/collections/explore/articles/accidental-toy-inventions",
+    "sources": [
+      "https://www.museumofplay.org/toys/play-doh/",
+      "https://www.thehenryford.org/collections/explore/articles/accidental-toy-inventions"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "doh-reel.mp4": "d01844cb0763dabf1e6820bb5aecae442cf1adca424650a3e7bfc9f5ec8997d9"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "carousel",
+    "caption": "An evergreen oddity from Volkswagen: the company made currywurst for its workers in Wolfsburg starting in 1973. It even gave the sausage a reference number in its internal order system: 199 398 500 A.\n\nSources: https://www.volkswagen-newsroom.com/en/publications/more/mission-maximum-180/download | https://www.mag.autocar.co.uk/car-news/consumer/change-wurst-vw-puts-best-selling-sausage-supermarkets",
+    "sources": [
+      "https://www.volkswagen-newsroom.com/en/publications/more/mission-maximum-180/download",
+      "https://www.mag.autocar.co.uk/car-news/consumer/change-wurst-vw-puts-best-selling-sausage-supermarkets"
+    ],
+    "fact_checked": "2026-12-14",
+    "assets": {
+      "vw-01.jpg": "914c4e2b87ae2b6379d4bc537a9261d15601ad44d6453856ed9cf67fc9a4d252",
+      "vw-02.jpg": "36cf15fbdbd764e2307d69bf5f1cc3d8beaeae837d8eda5c3ff9da4bf781a89b",
+      "vw-03.jpg": "6226065ab4bd35bc39795cf94116bfe82c15ecfc8fe0420d723fdbcca44803db"
+    }
+  }
+]
