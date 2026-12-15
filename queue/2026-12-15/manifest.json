@@ -1,0 +1,45 @@
+[
+  {
+    "slot": 1,
+    "kind": "carousel",
+    "caption": "Oracle signed $42 billion in new cloud infrastructure contracts in fiscal Q2 2027. That is contract value, not quarterly sales. Oracle reported $22.1 billion in total quarterly revenue, including $10.0 billion from cloud infrastructure. It ended the quarter with $638 billion in remaining performance obligations, which represent contracted revenue not yet recognized. Source: Oracle results, Dec. 14, 2026 (SEC exhibit). Illustrative art.",
+    "sources": [
+      "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+    ],
+    "fact_checked": "2026-12-15",
+    "assets": {
+      "oracle-1.jpg": "68cb5996899fbed239e1f8eb5cdb739c9fb5ca14fa43d62a68e58d55626b3864",
+      "oracle-2.jpg": "b306d2e2590da1ccdd62139c68930b6fab3af2f029d74b794b474fb3ab2fe42a",
+      "oracle-3.jpg": "4983750bf39cde1c38dc23ba19a020df133e223c240252ab17618d2123016023"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "carousel",
+    "caption": "Broadcom said its AI semiconductor business generated $22.3 billion of its $35.4 billion in total revenue in fiscal Q4 2026, about 63%. AI semiconductor revenue rose 245% year over year. These figures are revenue, not profit. The quarter ended Nov. 1; results were released Dec. 9, 2026. Source: Broadcom earnings release, filed with the SEC. Illustrative art.",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    ],
+    "fact_checked": "2026-12-15",
+    "assets": {
+      "broadcom-1.jpg": "5af8792dae262f7a5e84411e43f076e660e844bdb62fb057f4e378ee2a2c7184",
+      "broadcom-2.jpg": "f0c5e87a3204abd49a08552efdd8e4c7a7535f23e554e1fa7a49896aa4f7c59a",
+      "broadcom-3.jpg": "618fb11f0d9105d615863d856ea19fa30170569ef44d5e37d595ce33dc4113b8"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "carousel",
+    "caption": "Patagonia split economics from control in Sept. 2022. The Holdfast Collective, a nonprofit focused on nature and the environmental crisis, received 98% of the company and all its nonvoting stock. The Patagonia Purpose Trust received the remaining 2% and all voting stock. Patagonia continued as a for-profit business. Source: Patagonia’s 2022 ownership announcement. Illustrative art.",
+    "sources": [
+      "https://www.patagonia.com/ownership/"
+    ],
+    "fact_checked": "2026-12-15",
+    "assets": {
+      "patagonia-1.jpg": "54f6268eb1d0f03e2df83f272c9f2889e0e4e6b994fbbc0af60f55e2f5eef121",
+      "patagonia-2.jpg": "ea8c936ba3809ab5b6f8c0c5ab954f99d6676b99a1ddde34e69bb673336621b6",
+      "patagonia-3.jpg": "c4d922fa04083bfbe71fee40458efaac5a56cec5eeefb0a8ccf1b6ca53d747fe"
+    }
+  }
+]
