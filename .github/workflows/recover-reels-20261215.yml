@@ -1,0 +1,53 @@
+name: Recover Dec 15 Post-it and Velcro Reels
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-reels-20261215.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the verified Post-it and Velcro Reels
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-15"
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit("This post was authorized only for Dec 15, Chișinău time")
+          expected = {"0":{"postit-master-reel.mp4":"fe7e0e1ddbb7a8c4f624a6b7565598c1970a2ee81b11a2bb3aa3e431fadc3bb6"},"3":{"velcro-master-reel.mp4":"d8a499bb11bdaa2be8f1fbbe707dc78c14e910a200faee453953f0c9cc767837"}}
+          if publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account")
+          manifest = f"queue/{day}/manifest.json"
+          if subprocess.check_output(["git", "hash-object", manifest], text=True).strip() != "b77e21e2ca4282eb2ec99c46c0bea2811ea6169b":
+              raise SystemExit("Manifest changed; no publication attempted")
+          queue = {str(p["slot"]): p for p in publisher.validate(day)}
+          for slot, assets in expected.items():
+              if queue[slot]["kind"] != "reel" or queue[slot]["assets"] != assets:
+                  raise SystemExit("Unexpected asset; no publication attempted")
+          failures = []
+          for slot in expected:
+              revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              try:
+                  publisher.publish(day, queue[slot], revision)
+              except Exception as exc:
+                  print(f"Slot {slot}: {type(exc).__name__}: {exc}", flush=True)
+                  failures.append(slot)
+                  if subprocess.check_output(["git", "status", "--porcelain", "--", "data/editorial-state.json"], text=True).strip():
+                      break
+          if failures:
+              raise SystemExit("Unverified publishing slots: " + ", ".join(failures))
+          PY
