@@ -1,5 +1,17 @@
 [
   {
+    "slot": 0,
+    "kind": "reel",
+    "caption": "A glue that barely stuck solved a problem stronger glue couldn’t. At 3M, Spencer Silver had discovered an adhesive that peeled off easily. Art Fry used it to mark pages in his hymnbook. Then 3M employees started leaving each other messages on the notes. Post-it Notes debuted in U.S. stores in 1980. Animated scenes are dramatized. Source: 3M’s Post-it Notes history.",
+    "sources": [
+      "https://www.post-it.com/3M/en_US/post-it/contact-us/about-us/"
+    ],
+    "fact_checked": "2026-12-15",
+    "assets": {
+      "postit-master-reel.mp4": "fe7e0e1ddbb7a8c4f624a6b7565598c1970a2ee81b11a2bb3aa3e431fadc3bb6"
+    }
+  },
+  {
     "slot": 1,
     "kind": "carousel",
     "caption": "Oracle signed $42 billion in new cloud infrastructure contracts in fiscal Q2 2027. That is contract value, not quarterly sales. Oracle reported $22.1 billion in total quarterly revenue, including $10.0 billion from cloud infrastructure. It ended the quarter with $638 billion in remaining performance obligations, which represent contracted revenue not yet recognized. Source: Oracle results, Dec. 14, 2026 (SEC exhibit). Illustrative art.",
@@ -26,6 +38,19 @@
       "broadcom-1.jpg": "5af8792dae262f7a5e84411e43f076e660e844bdb62fb057f4e378ee2a2c7184",
       "broadcom-2.jpg": "f0c5e87a3204abd49a08552efdd8e4c7a7535f23e554e1fa7a49896aa4f7c59a",
       "broadcom-3.jpg": "618fb11f0d9105d615863d856ea19fa30170569ef44d5e37d595ce33dc4113b8"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "The dog walk that inspired a fastener. In 1941, Swiss engineer George de Mestral noticed burrs clinging to his dog and trousers. Under magnification, he saw tiny hooks grabbing fibers. Years of development turned that observation into a reusable fastener: hooks on one strip, loops on the other. That's the mechanism behind VELCRO® Brand fasteners. Fictional dialogue; real invention history.\n\nSources: VELCRO® Brand, “Our Story”; WIPO, “From a Mountain Walk to 2,100 Patents: The Velcro IP Story.”",
+    "sources": [
+      "https://www.velcro.com/original-thinking/our-story/",
+      "https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story"
+    ],
+    "fact_checked": "2026-12-15",
+    "assets": {
+      "velcro-master-reel.mp4": "d8a499bb11bdaa2be8f1fbbe707dc78c14e910a200faee453953f0c9cc767837"
     }
   },
   {
