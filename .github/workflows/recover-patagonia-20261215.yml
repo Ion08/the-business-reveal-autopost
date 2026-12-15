@@ -1,0 +1,53 @@
+name: Recover Dec 15 Patagonia carousel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-patagonia-20261215.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the verified Patagonia carousel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-15"
+          if datetime.now(publisher.TZ).date().isoformat() != day:
+              raise SystemExit("This post was authorized only for Dec 15, Chișinău time")
+          expected = {"4":{"patagonia-1.jpg":"54f6268eb1d0f03e2df83f272c9f2889e0e4e6b994fbbc0af60f55e2f5eef121","patagonia-2.jpg":"ea8c936ba3809ab5b6f8c0c5ab954f99d6676b99a1ddde34e69bb673336621b6","patagonia-3.jpg":"c4d922fa04083bfbe71fee40458efaac5a56cec5eeefb0a8ccf1b6ca53d747fe"}}
+          import json
+          from pathlib import Path
+          state = json.loads(Path('data/editorial-state.json').read_text())
+          if f'{day}/4' in state:
+              raise SystemExit('Slot already has state; no publication attempted')
+          queue = {str(p["slot"]): p for p in publisher.validate(day)}
+          for slot, assets in expected.items():
+              if queue[slot]["kind"] != "carousel" or queue[slot]["assets"] != assets:
+                  raise SystemExit("Unexpected asset; no publication attempted")
+          failures = []
+          for slot in expected:
+              revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              try:
+                  publisher.publish(day, queue[slot], revision)
+              except Exception as exc:
+                  print(f"Slot {slot}: {type(exc).__name__}: {exc}", flush=True)
+                  failures.append(slot)
+                  if subprocess.check_output(["git", "status", "--porcelain", "--", "data/editorial-state.json"], text=True).strip():
+                      break
+          if failures:
+              raise SystemExit("Unverified publishing slots: " + ", ".join(failures))
+          PY
