@@ -1,0 +1,39 @@
+name: Publish approved Dec 16 Dyson Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-dyson-20261216.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish only Ion’s approved Dyson Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from datetime import datetime
+          from pathlib import Path
+          if subprocess.check_output(["git","hash-object","editorial_publish.py"], text=True).strip() != "837b3ece6c0269cf0b93b46bca604762826f5abc":
+              raise SystemExit("Publisher revision changed")
+          import editorial_publish as p
+          day = "2026-12-16"
+          if p.ACCOUNT != "thebusinessreveal" or datetime.now(p.TZ).date().isoformat() != day:
+              raise SystemExit("Wrong account or publication date")
+          f = Path("queue/2026-12-16/dyson-master-reel.mp4")
+          if not f.is_file() or f.stat().st_size != 7244483 or hashlib.sha256(f.read_bytes()).hexdigest() != "917e140a15cef7b6b50e27007569b6bd494921441d99fd822ce67c78636f8842":
+              raise SystemExit("Approved video does not match")
+          post = {"kind":"reel","slot":"dyson-master","assets":{"dyson-master-reel.mp4":"917e140a15cef7b6b50e27007569b6bd494921441d99fd822ce67c78636f8842"},"caption":"The vacuum was running. The dirt wasn't moving.\n\nJames Dyson traced the problem to a clogged bag, tried a cardboard cyclone, and found that it worked. Dyson says it took 5,127 prototypes to get his design ready for production. Major vacuum makers turned it down. In 1993, Dyson launched the DC01 himself.\n\nSource: Dyson’s account of the invention and its company history. Original animated dramatization. The props and characters aren't archival depictions.\nSource: https://www.dyson.com/james-dyson"}
+          p.publish(day, post, subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip())
+          PY
