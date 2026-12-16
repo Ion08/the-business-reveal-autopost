@@ -1,0 +1,43 @@
+name: Publish approved Dec 16 Apollo 12 Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-apollo-20261216.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish only Ion’s approved Apollo 12 Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from datetime import datetime
+          from pathlib import Path
+          if subprocess.check_output(["git","hash-object","editorial_publish.py"], text=True).strip() != "837b3ece6c0269cf0b93b46bca604762826f5abc":
+              raise SystemExit("Publisher revision changed")
+          import editorial_publish as p
+          day = "2026-12-16"
+          if p.ACCOUNT != "thebusinessreveal" or datetime.now(p.TZ).date().isoformat() != day:
+              raise SystemExit("Wrong account or publication date")
+          f = Path("queue/2026-12-16/apollo-12-short-film-studio.mp4")
+          if not f.is_file() or f.stat().st_size != 2851086 or hashlib.sha256(f.read_bytes()).hexdigest() != "0691d64f8e8bfebfe9e59f44f787e3a9b789912f82fd96ef07d51d001aa134fc":
+              raise SystemExit("Approved video does not match")
+          import json
+          state = json.loads(p.STATE.read_text()) if p.STATE.exists() else {}
+          if f"{day}/apollo-12-studio" in state:
+              raise SystemExit("Apollo Reel already recorded; no publishing action")
+          post = {"kind":"reel","slot":"apollo-12-studio","assets":{"apollo-12-short-film-studio.mp4":"0691d64f8e8bfebfe9e59f44f787e3a9b789912f82fd96ef07d51d001aa134fc"},"caption":"The rocket kept climbing. The readings stopped making sense.\n\nLightning struck Apollo 12 twice shortly after liftoff in November 1969. In Mission Control, John Aaron recognized the strange readings from an earlier test and called for a switch to auxiliary power on the signal-conditioning system. Astronaut Alan Bean flipped it, and reliable readings returned. The crew went on to land on the Moon.\n\nOriginal animated reenactment. The radio line is recreated, not archival audio.\nSources: https://science.nasa.gov/resource/lightning-strikes-twice/ and https://www.nasa.gov/history/55-years-ago-apollo-12-makes-a-pinpoint-landing-on-the-moon/"}
+          p.publish(day, post, subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip())
+          PY
