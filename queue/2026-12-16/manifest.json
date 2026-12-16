@@ -1,0 +1,46 @@
+[
+  {
+    "slot": 1,
+    "kind": "carousel",
+    "caption": "Trimble announced two agreements on Dec. 15, 2026 to sell its entire Transportation & Logistics segment for a combined $2.2 billion in cash, subject to adjustments. The company says it wants to focus on construction technology. It expects the deals to close in the first half of 2027, subject to closing conditions including regulatory approvals. The sales had not closed at announcement. Sources: Trimble and SEC filing. Illustrative art.",
+    "sources": [
+      "https://news.trimble.com/2026-12-15-Trimble-Accelerates-Growth-as-a-Global-Construction-Technology-Leader-with-2-2-Billion-Sale-of-Transportation--Logistics-Segment",
+      "https://www.sec.gov/Archives/edgar/data/864749/000086474926000125/trmb-20261210.htm"
+    ],
+    "fact_checked": "2026-12-16",
+    "assets": {
+      "trimble-1.jpg": "5c410ad0e58e160f51e3e33f0c3df155a837aaee7dc8e639b4820f4757dd0492",
+      "trimble-2.jpg": "ec6cb225099a51c3289d8d1ea3b3897169a35d3e7a75e7e89e0f4af14217d91a",
+      "trimble-3.jpg": "d5695a9e6fba48b706090561e6f0f4a7219d429e3d70bb157cea12d7763ca6dd"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "carousel",
+    "caption": "Worthington Enterprises reported $381.1 million in net sales for fiscal Q2 2027, up 16.4% year over year. Free cash flow fell to $27.5 million from $39.1 million. It defines that measure as operating cash flow minus capital expenditures. The quarter ended Nov. 30, 2026; the company announced results Dec. 15. Source: Worthington Enterprises release filed with the SEC. Illustrative art.",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/108516/000119312526497549/wor-ex99_1.htm"
+    ],
+    "fact_checked": "2026-12-16",
+    "assets": {
+      "worthington-1.jpg": "bbfc1b800a7f89857f5cb17c59c5bbe2aa462723302bcc3de08541fc32f96d10",
+      "worthington-2.jpg": "ca6ff657b3e886ffdf9f00edca47646b7e8f870c5ab12ce877d4fb08ed3c3ea0",
+      "worthington-3.jpg": "b07db5f312a86fa4cc5295ebd66d965ec248389d2285a8dc0deec45801e06e11"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "carousel",
+    "caption": "Bad Bunny was Spotify’s global top artist in 2026 Wrapped, his fifth time at the top. Spotify also says its artist rankings use weighted streams: a sole artist gets full credit for a stream, while on multi-artist tracks the primary artist receives more weight. That is Spotify’s chart methodology, not a statement about royalties. Sources: Spotify Wrapped reports, Dec. 2, 2026. Illustrative art.",
+    "sources": [
+      "https://newsroom.spotify.com/2026-12-02/2026-wrapped-bad-bunny-global-top-artist/",
+      "https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/"
+    ],
+    "fact_checked": "2026-12-16",
+    "assets": {
+      "wrapped-1.jpg": "55f3dcdcbcd8f3d197aeec3ab216792f3eefabbb23d5919884b58cc574716206",
+      "wrapped-2.jpg": "3bae9516fe6ba76a104f2d33db7e5d607ecbd82e6fb119880b46b966f6cb403d",
+      "wrapped-3.jpg": "ad946b9555f0a7bfd0b8e128fb0aad4c016ea061760084f975c842cf4088086c"
+    }
+  }
+]
