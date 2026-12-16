@@ -18,7 +18,10 @@ ACCOUNT = "thebusinessreveal"
 IG = "17841426153154908"
 TZ = ZoneInfo("Europe/Chisinau")
 SLOTS = (11, 13, 15, 17, 19)
-KINDS = ("reel", "carousel", "carousel", "reel", "carousel")
+LEGACY_KINDS = ("reel", "carousel", "carousel", "reel", "carousel")
+KINDS = ("reel",) * len(SLOTS)
+STUDIO_FORMAT = "short-film-studio-ink-v1"
+REELS_ONLY_FROM = "2026-12-17"
 STATE = Path("data/editorial-state.json")
 
 def req(verb, edge, params=None):
@@ -71,6 +74,7 @@ def validate(day):
     if not manifest.is_file():
         return []
     posts = json.loads(manifest.read_text())
+    kinds = KINDS if day >= REELS_ONLY_FROM else LEGACY_KINDS
     slots = set()
     captions = set()
     used_assets = set()
@@ -78,8 +82,10 @@ def validate(day):
         i = p["slot"]
         names = p["assets"]
         cap = p["caption"].strip()
-        if type(i) is not int or i not in range(5) or i in slots or p["kind"] != KINDS[i]:
+        if type(i) is not int or i not in range(5) or i in slots or p["kind"] != kinds[i]:
             raise ValueError("Invalid or duplicate editorial slot")
+        if day >= REELS_ONLY_FROM and p.get("format") != STUDIO_FORMAT:
+            raise ValueError("Studio Reel format is required")
         if not cap or len(cap) > 2200 or cap in captions or p["fact_checked"] != day:
             raise ValueError("Caption or fact-check date invalid")
         if not p["sources"] or any(urlparse(u).scheme != "https" or not urlparse(u).hostname for u in p["sources"]):
@@ -135,6 +141,8 @@ def due(now):
     return SLOTS.index(h)
 
 def publish(day, p, rev):
+    if p.get("kind") != "reel" or p.get("format") != STUDIO_FORMAT:
+        raise ValueError("Only Short Film Studio Reels may be published")
     key = f"{day}/{p['slot']}"
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     if key in state:
@@ -154,15 +162,7 @@ def publish(day, p, rev):
         print(f"VERIFIED_EXISTING {key} {matched['permalink']}")
         return
     urls = list(get_urls(day,[p],rev).values())
-    if p["kind"] == "reel":
-        params = {"media_type":"REELS","video_url":urls[0],"share_to_feed":"true"}
-    else:
-        children = []
-        for url in urls:
-            child = ident(req("POST",f"{IG}/media",{"image_url":url,"is_carousel_item":"true"}))
-            wait_ready(child)
-            children.append(child)
-        params = {"media_type":"CAROUSEL","children":",".join(children)}
+    params = {"media_type":"REELS","video_url":urls[0],"share_to_feed":"true"}
     parent = ident(req("POST",f"{IG}/media",dict(params,caption=p["caption"])))
     wait_ready(parent)
     state[key] = {"status":"attempting","container":parent}
@@ -203,9 +203,13 @@ def main():
         get_urls(day,posts,rev)
         print(f"Verified @{ACCOUNT} and {len(posts)} staged placements. No write to Instagram.")
         return
-    if os.getenv("GITHUB_EVENT_NAME") != "schedule" or os.getenv("GITHUB_RUN_ATTEMPT") != "1" or os.getenv("EDITORIAL_CRON") != "35 11,13,15,17,19 * * *":
+    cron = os.getenv("EDITORIAL_CRON", "")
+    if os.getenv("GITHUB_EVENT_NAME") != "schedule" or os.getenv("GITHUB_RUN_ATTEMPT") != "1" or cron not in {f"35 {h} * * *" for h in SLOTS}:
         raise ValueError("Live publishing requires its first scheduled invocation")
     i = due(now)
+    if day < REELS_ONLY_FROM or i is None or cron != f"35 {SLOTS[i]} * * *":
+        print("No due Short Film Studio Reel for this invocation")
+        return
     p = next((p for p in posts if p["slot"] == i),None)
     if p is None:
         print("No eligible content for this Chișinău slot")
