@@ -1,0 +1,48 @@
+name: Recover Dec 16 Trimble carousel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-trimble-20261216.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconcile and publish only the verified Trimble carousel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          import json
+          day = "2026-12-16"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or (now.hour, now.minute) < (14, 20):
+              raise SystemExit("Outside the authorized recovery window")
+          if publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account")
+          manifest = f"queue/{day}/manifest.json"
+          for file, sha in ((manifest, "a065183352b72673b158ce3ed854cd6ef53d4226"), ("editorial_publish.py", "837b3ece6c0269cf0b93b46bca604762826f5abc")):
+              if subprocess.check_output(["git", "hash-object", file], text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; nothing published")
+          queue = {p["slot"]: p for p in publisher.validate(day)}
+          post = queue[1]
+          if post["kind"] != "carousel" or post["assets"] != {"trimble-1.jpg":"5c410ad0e58e160f51e3e33f0c3df155a837aaee7dc8e639b4820f4757dd0492","trimble-2.jpg":"ec6cb225099a51c3289d8d1ea3b3897169a35d3e7a75e7e89e0f4af14217d91a","trimble-3.jpg":"d5695a9e6fba48b706090561e6f0f4a7219d429e3d70bb157cea12d7763ca6dd"}:
+              raise SystemExit("Unexpected asset")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          if f"{day}/1" in state:
+              print("A publisher already recorded this slot; recovery did not write.")
+              raise SystemExit(0)
+          publisher.publish(day, post, "c8f98030cab68d2b523187dec3729a1841d3e78c")
+          PY
