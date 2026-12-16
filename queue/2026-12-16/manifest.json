@@ -1,5 +1,18 @@
 [
   {
+    "slot": 0,
+    "kind": "reel",
+    "caption": "Bubble Wrap didn’t start in a shipping box. In 1957, Alfred Fielding and Marc Chavannes were trying to make textured wallpaper. The decor didn’t catch on, but the material found a much better job in protective packaging. Sealed Air says it was used to cushion IBM 1401 computers in transit. Original animated dramatization.",
+    "sources": [
+      "https://www.sealedair.com/company/our-company/who-we-are",
+      "https://www.sealedair.com/products/brand/bubble-wrap"
+    ],
+    "fact_checked": "2026-12-16",
+    "assets": {
+      "bubble-master-reel.mp4": "df445d8c11339e2d7f43026b1aebed1a3d2050911638d787f716b045a10de7ac"
+    }
+  },
+  {
     "slot": 1,
     "kind": "carousel",
     "caption": "Trimble announced two agreements on Dec. 15, 2026 to sell its entire Transportation & Logistics segment for a combined $2.2 billion in cash, subject to adjustments. The company says it wants to focus on construction technology. It expects the deals to close in the first half of 2027, subject to closing conditions including regulatory approvals. The sales had not closed at announcement. Sources: Trimble and SEC filing. Illustrative art.",
@@ -26,6 +39,19 @@
       "worthington-1.jpg": "bbfc1b800a7f89857f5cb17c59c5bbe2aa462723302bcc3de08541fc32f96d10",
       "worthington-2.jpg": "ca6ff657b3e886ffdf9f00edca47646b7e8f870c5ab12ce877d4fb08ed3c3ea0",
       "worthington-3.jpg": "b07db5f312a86fa4cc5295ebd66d965ec248389d2285a8dc0deec45801e06e11"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "caption": "Nintendo once dealt in flower cards. The company began making hanafuda in Kyoto in 1889. In 1977 it released its first home video game machines, the Color TV-Game 15 and 6. That is a change in medium, not a claim that one product directly became the other. Original animated dramatization; cards and hardware are illustrative.",
+    "sources": [
+      "https://www.nintendo.co.jp/corporate/en/history/index.html",
+      "https://www.nintendo.com/en-gb/News/2021/August/Revisit-Nintendo-s-roots-with-Hanafuda-2019412.html"
+    ],
+    "fact_checked": "2026-12-16",
+    "assets": {
+      "cards-master-reel.mp4": "7014a08533dcd7a65ca6de5e67bc08f4a3a2bea1fbb932bc3b57a89d32f250bd"
     }
   },
   {
