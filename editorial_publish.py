@@ -140,6 +140,29 @@ def due(now):
         return None
     return SLOTS.index(h)
 
+def verify_reel_length(day, post):
+    assets = post["assets"]
+    if len(assets) != 1:
+        raise ValueError("Exactly one Studio Reel MP4 is required")
+    name = next(iter(assets))
+    if not re.fullmatch(r"[A-Za-z0-9_-]+\.mp4", name):
+        raise ValueError("Invalid Studio Reel filename")
+    file = Path("queue") / day / name
+    try:
+        probe = json.loads(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,duration", "-of", "json", str(file)],
+            stderr=subprocess.PIPE, timeout=15, text=True,
+        ))
+        streams = probe["streams"]
+        if sorted(s["codec_type"] for s in streams) != ["audio", "video"]:
+            raise ValueError("Expected one video and one audio stream")
+        durations = [float(probe["format"]["duration"])] + [float(s["duration"]) for s in streams]
+        if not all(0 < d < 12.0 for d in durations):
+            raise ValueError("Studio Reel runtime must be strictly under 12 seconds")
+    except (OSError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        raise ValueError("Unable to verify Studio Reel runtime") from exc
+
+
 def publish(day, p, rev):
     if p.get("kind") != "reel" or p.get("format") != STUDIO_FORMAT:
         raise ValueError("Only Short Film Studio Reels may be published")
@@ -150,6 +173,7 @@ def publish(day, p, rev):
             print(f"ALREADY_PUBLISHED {key} {state[key].get('permalink','')}")
             return
         raise ValueError("Unresolved publishing attempt; inspect Instagram before retrying")
+    verify_reel_length(day, p)
     q = account()
     used,total = q.get("quota_usage"),(q.get("config") or {}).get("quota_total")
     if isinstance(used,int) and isinstance(total,int) and used >= total:

@@ -1,0 +1,43 @@
+name: Publish the Leaning Tower of Pisa Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-leaning-tower-ink-20261216.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish one authorized Reel to The Business Reveal
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from datetime import datetime
+          from pathlib import Path
+          if subprocess.check_output(["git","hash-object","editorial_publish.py"], text=True).strip() != "196c5282885fb0e86c08abb718f7a039c05e92f1":
+              raise SystemExit("Publisher revision changed")
+          import editorial_publish as p
+          day = "2026-12-16"
+          if p.ACCOUNT != "thebusinessreveal" or datetime.now(p.TZ).date().isoformat() != day:
+              raise SystemExit("Wrong account or publication date")
+          f = Path("queue/2026-12-16/leaning-tower-ink-reel.mp4")
+          if not f.is_file() or f.stat().st_size != 3137080 or hashlib.sha256(f.read_bytes()).hexdigest() != "a1abb29eba96507484fb809fa8e74cd23e05fdc3789a7e8a4872045e02014674":
+              raise SystemExit("Approved video does not match")
+          import json
+          state = json.loads(p.STATE.read_text()) if p.STATE.exists() else {}
+          if f"{day}/leaning-tower-ink" in state:
+              raise SystemExit("This Reel was already recorded; no publishing action")
+          post = {"kind":"reel","format":"short-film-studio-ink-v1","slot":"leaning-tower-ink","assets":{"leaning-tower-ink-reel.mp4":"a1abb29eba96507484fb809fa8e74cd23e05fdc3789a7e8a4872045e02014674"},"caption":"To make the Leaning Tower of Pisa lean a little less, engineers removed small amounts of soil from beneath the higher side of its foundation. As that side settled, the tower rotated slightly back toward vertical. They stabilized it without taking away its famous lean.\n\nOriginal animation; motion exaggerated for clarity. Sources: https://www.jstage.jst.go.jp/article/sandf1995/43/5/43_5_63/_article/-char/en and https://www.imperial.ac.uk/news/98928/prof-helped-save-leaning-tower-pisa/"}
+          p.publish(day, post, subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip())
+          PY
