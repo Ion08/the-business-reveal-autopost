@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The Eiffel Tower gets a little taller as it warms up. The iron in its structure expands with heat and contracts as it cools. Motion exaggerated for illustration.",
+    "sources": [
+      "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "https://www.toureiffel.paris/en/news/130-years/how-long-can-tower-last"
+    ],
+    "fact_checked": "2026-12-17",
+    "assets": {
+      "eiffel-summer-growth.mp4": "7acba853aef61f9e9f0786441f37954ae41aa41e8425d561485e4e37153182ca"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A covered tube. A sheet of paper that still glowed. In 1895, Wilhelm Röntgen reported that invisible rays passed through his tube’s black covering. Hold a hand in front of the fluorescent screen and its bones cast a clear shadow. He called them X-rays. Original animated dramatization; the final radiograph is illustrative.",
+    "sources": [
+      "https://web.lemoyne.edu/Giunta/roentgen.html",
+      "https://www.si.edu/object/nmah_727539"
+    ],
+    "fact_checked": "2026-12-17",
+    "assets": {
+      "rontgen-hand-shadow.mp4": "fe2eb21ed94578b1d0c06718423108ae2fcff71835b7910fc65f8797940eed95"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The Pringles can wasn’t just a different shape on the shelf. The packaging patent described stacking uniform chips tightly inside a rigid tube to help protect them from breakage during shipping. The shape of the chip was part of the solution. Original animated illustration.",
+    "sources": [
+      "https://patents.google.com/patent/US3498798A/en",
+      "https://patents.google.com/patent/US8061111B2/en"
+    ],
+    "fact_checked": "2026-12-17",
+    "assets": {
+      "pringles-stacked-chips.mp4": "57a6e4fc953127daa5179c62fe2b0bdb8292f9dd70a59fbdb82ea1c0e3e6e7b3"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Sea otters have pockets. Loose skin under their forearms lets them stash food and keep hunting with both paws free. They can carry a rock there, too: a pocket-sized tool for cracking open dinner. 🦦",
+    "sources": [
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter",
+      "https://oceantoday.noaa.gov/seaotteranatomy/welcome.html"
+    ],
+    "fact_checked": "2026-12-17",
+    "assets": {
+      "sea-otter-pockets.mp4": "ef8747b8bfb79d4fcd8cb34e2fd71303cd89325c031db14cd91d72b8be671730"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Garrett Morgan’s 1923 traffic signal had a third position: it briefly stopped traffic in all directions so the intersection could clear before the next direction moved. His mechanical signal wasn’t the invention of the yellow light. Original animated dramatization.",
+    "sources": [
+      "https://patents.google.com/patent/US1475024A/en",
+      "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/courage-and-caution",
+      "https://highways.dot.gov/highway-history/general-highway-history/safer-stop-and-go-garrett-morgans-traffic-signal-legacy"
+    ],
+    "fact_checked": "2026-12-17",
+    "assets": {
+      "morgan-all-stop.mp4": "4d7dce48940ffcd73624c9eef691b1f0897c22a9e68776e0b0c0b955f504d987"
+    }
+  }
+]
