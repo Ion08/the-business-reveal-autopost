@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A cat can turn in midair without pushing off. Its front and back halves don’t turn together. An animated look at the righting reflex.",
+    "sources": [
+      "https://ntrs.nasa.gov/citations/19690058843",
+      "https://ds0n.cc.yamaguchi-u.ac.jp/~celldesign/en_news/260430en/"
+    ],
+    "fact_checked": "2026-12-18",
+    "assets": {
+      "cat-righting.mp4": "361b92d1aa01868ae86d049dc2b74517979e08cb942e4b361a314f7523815a0a"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A cargo ship can go uphill without a crane. In the Panama Canal’s original locks, water flows into a gated chamber by gravity. The ship floats up with it. Once the levels match, the far gate opens. Original animated cutaway; not to scale.",
+    "sources": [
+      "https://pancanal.com/en/history-of-the-panama-canal/",
+      "https://pancanal.com/en/design-of-the-locks/"
+    ],
+    "fact_checked": "2026-12-18",
+    "assets": {
+      "panama-lock.mp4": "3817e2260d60aa86e1aea309ae84c706ed0dedf1bf4888f2811485f592301a5b"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The first telegraph cable across the Atlantic went quiet after only weeks. In 1866, a better cable finally kept the messages coming between Ireland and Newfoundland. Animated reenactment; the glow represents a signal you wouldn’t see underwater.",
+    "sources": [
+      "https://sirismm.si.edu/EADpdfs/NMAH.AC.0073.pdf",
+      "https://www.si.edu/newsdesk/releases/smithsonian-commemorates-150th-anniversary-transatlantic-cable",
+      "https://www.boem.gov/sites/default/files/documents/oil-gas-energy/AtlGGCommentsTradOpsIndustry.pdf#page=128"
+    ],
+    "fact_checked": "2026-12-18",
+    "assets": {
+      "atlantic-cable.mp4": "e74565ba89d00bb1936002fadb1fbd7f69d5fbb9f47897f815cd11539f1dfcf5"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Flip a soda can over. That little dent is doing a job: the inward dome stiffens the bottom so it can withstand pressure from the fizz. The flexing in this animation is exaggerated to show the difference.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0013794499001447",
+      "https://www.sciencedirect.com/science/article/pii/S0924013699002861"
+    ],
+    "fact_checked": "2026-12-18",
+    "assets": {
+      "soda-can-dome.mp4": "a481cc41a950f8de4ff2a6614580e4f1e51273fba1022706b150f0197e3900fd"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "An electric guitar doesn’t need a microphone. A steel string moves through the pickup’s magnetic field, inducing a tiny signal in a coil. The amp boosts it and a speaker turns it back into sound. Original animation; the field and signal are illustrative.",
+    "sources": [
+      "https://www.fender.com/articles/instruments/a-guide-to-fender-single-coil-stratocaster-pickups",
+      "https://patents.google.com/patent/US6476309B2/en"
+    ],
+    "fact_checked": "2026-12-18",
+    "assets": {
+      "guitar-pickup.mp4": "53c5f9384dd06db5d46ab951e7e9c46ba27d4b4c7422c1a19efeb3b82cb5d892"
+    }
+  }
+]
