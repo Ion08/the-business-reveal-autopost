@@ -1,0 +1,47 @@
+name: Publish Dec 18 Guitar Pickup Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-guitar-pickup-20261218.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Verify and publish only the Dec 18 Guitar Pickup Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          import editorial_publish as p
+          day = "2026-12-18"
+          now = datetime.now(p.TZ)
+          if now.date().isoformat() != day or not ((20, 20) <= (now.hour, now.minute) < (24, 0)):
+              raise SystemExit("Outside the authorized slot recovery window")
+          if p.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account")
+          for path, sha in (("editorial_publish.py", "196c5282885fb0e86c08abb718f7a039c05e92f1"), (f"queue/{day}/manifest.json", "c1198c09adf546cfebc2d685a9235122c0071f8c")):
+              if subprocess.check_output(["git","hash-object",path], text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed")
+          post = next(x for x in p.validate(day) if x["slot"] == 4)
+          if post["kind"] != "reel" or post["format"] != "short-film-studio-ink-v1" or post["assets"] != {"guitar-pickup.mp4":"53c5f9384dd06db5d46ab951e7e9c46ba27d4b4c7422c1a19efeb3b82cb5d892"}:
+              raise SystemExit("Unexpected asset")
+          state = json.loads(p.STATE.read_text()) if p.STATE.exists() else {}
+          if f"{day}/4" in state:
+              print("Slot already recorded; no publication attempted.")
+              raise SystemExit(0)
+          p.publish(day, post, subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip())
+          PY
