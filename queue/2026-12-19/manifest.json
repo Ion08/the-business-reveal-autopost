@@ -1,0 +1,71 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Heat turns moisture inside a popcorn kernel into steam. As pressure builds, the shell cracks and the starch puffs out. Original animated cutaway; not to scale.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/"
+    ],
+    "fact_checked": "2026-12-19",
+    "assets": {
+      "popcorn.mp4": "66ec25a7e67ed3c2b72d661b65b98646a60e18b3eaeb2fd4101a7e148ab6d2b6"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Look inside a zipper slider: a Y-shaped passage guides the two rows of teeth together. Pull it back and the rows come apart. Original animated cutaway.",
+    "sources": [
+      "https://www.ykk.com/english/ykk/tech/01.html",
+      "https://ykkamericas.com/the-structure-of-a-zipper/"
+    ],
+    "fact_checked": "2026-12-19",
+    "assets": {
+      "zipper.mp4": "4a3b7143e32f27f82de1e2864e17314d16ad1a7f088642f413e32919044cc182"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A gecko can run up glass without glue. Tiny hairs on its toe pads branch into tips that get close enough for weak molecular attractions to add up. Original animation; not to scale.",
+    "sources": [
+      "https://www.nature.com/articles/35015073",
+      "https://pubmed.ncbi.nlm.nih.gov/12198184/"
+    ],
+    "fact_checked": "2026-12-19",
+    "assets": {
+      "gecko.mp4": "3d5e700b7dec4ab20847ceada8cd4685eac9ee73a49b060d548a7b24fce3a79d"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Rain doesn’t just wet a pine cone. It bends the scales shut. As the cone dries, those scales reopen and the wind can carry its seeds. Animated time-lapse and simplified cutaway.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2838359/",
+      "https://www.nature.com/articles/37745"
+    ],
+    "fact_checked": "2026-12-19",
+    "assets": {
+      "pinecone.mp4": "b814ddae545d936b3ddb5401c37c005a66af1e1437db30082bb9fafa53cf2288"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Pepper looks like it runs away from soap. The soap lowers surface tension where it lands. The surrounding water pulls harder, sweeping the grains outward. Original animation.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10249401/",
+      "https://www.fleetscience.org/activities-resources/pepper-and-soap"
+    ],
+    "fact_checked": "2026-12-19",
+    "assets": {
+      "soap.mp4": "5263f97db2227214d33354256cbe9beaa2768cb27a8fb9a179cf3140200d9c36"
+    }
+  }
+]
