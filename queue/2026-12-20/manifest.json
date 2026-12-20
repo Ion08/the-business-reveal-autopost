@@ -1,0 +1,71 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The Prague astronomical clock displays a system that divides daylight into 12 hours. Since daylight lasts longer in summer, each of those hours is longer. Original animation; the dial and comparison are schematic.",
+    "sources": [
+      "https://prague.eu/en/old-town-astronomical-clock/",
+      "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/"
+    ],
+    "fact_checked": "2026-12-20",
+    "assets": {
+      "orloj.mp4": "c5063cca7ffcc43882ccd1a35ec9319f31cb3043ab52d643bbe30c65be5ca399"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "No flame needed: a coil beneath the glass makes a changing magnetic field. It induces currents in compatible cookware, heating the pan itself. The glass can still get hot from the pan. Original animated cutaway.",
+    "sources": [
+      "https://www.energy.gov/articles/making-switch-induction-stoves-or-cooktops",
+      "https://basc.pnnl.gov/sites/default/files/resource/HUD-Induction%20Cooking_HUD%20Poster%20TG%20SG_5-30-24.pdf"
+    ],
+    "fact_checked": "2026-12-20",
+    "assets": {
+      "induction.mp4": "d18dd8372aa93a99585792b50c8b1e81f37e02b57cdd29817c7ef2a1a8b88ed8"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Pull your arms in and you spin faster. With more of your mass close to your spin axis, each turn takes less time, even without another push. Original animation.",
+    "sources": [
+      "https://www.exploratorium.edu/snacks/momentum-machine",
+      "https://wonders.physics.wisc.edu/spinning-stool-hand-weights/"
+    ],
+    "fact_checked": "2026-12-20",
+    "assets": {
+      "skater.mp4": "5e2fdbb905775276f841d494da6128e6b5de52b3c2bcddadfb32e76a506c1e86"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "What\u2019s clicking when you coast? In a pawl-style freehub, the pawls skip past the teeth while the wheel rolls. Pedal again and they catch, transmitting force to the wheel. Original animated cutaway.",
+    "sources": [
+      "https://www.parktool.com/en-us/blog/repair-help/freehub-service"
+    ],
+    "fact_checked": "2026-12-20",
+    "assets": {
+      "freehub.mp4": "f5721abc26025aa919c9cb2e7e3aa8249903e98149fea691eaaeec4eb2de3b11"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "An ice cube has the same mass as the water that froze to make it, but it takes up more space. That makes it less dense than liquid water, so it floats. Original animation; the molecules are schematic.",
+    "sources": [
+      "https://www.usgs.gov/water-science-school/science/water-density",
+      "https://www.usgs.gov/special-topics/water-science-school/properties-water"
+    ],
+    "fact_checked": "2026-12-20",
+    "assets": {
+      "ice.mp4": "31247c29b55c0c8d7261180fc29331404f7d3122e4e4fa84803cfafc7dd7a26a"
+    }
+  }
+]
