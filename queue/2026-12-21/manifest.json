@@ -1,0 +1,70 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Why does a seat belt glide on a slow pull but stop on a yank? In a webbing-sensitive retractor, a rapid pull triggers the lock. Simplified animation.",
+    "sources": [
+      "https://www.nhtsa.gov/interpretations/aorc3ogm",
+      "https://static.nhtsa.gov/odi/inv/2021/INPS-PE21020-10142.pdf"
+    ],
+    "fact_checked": "2026-12-21",
+    "assets": {
+      "belt.mp4": "9b3767d0cb186c80be1659fe3fba7b3be819f45b859dea51ba908ef3a87d23d1"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A pencil mark doesn't vanish. Graphite comes off the paper and sticks to the rubber, which wears away in crumbs.",
+    "sources": [
+      "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/secret-science-stuff/pencil.html"
+    ],
+    "fact_checked": "2026-12-21",
+    "assets": {
+      "eraser.mp4": "ad0b356020e179e5b1b144ab5867596e37e87944ff5f0c080367f0ed8605ac17"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Same hole, different result: cap the bottle and the stream slows or stops. Remove the cap and air can replace the water flowing out.",
+    "sources": [
+      "https://people.chem.ucsb.edu/feldwinn/darby/DemoLibrary/DemoPDFs/Demo027.pdf",
+      "https://outreach.phys.uh.edu/pressureexperiments.htm"
+    ],
+    "fact_checked": "2026-12-21",
+    "assets": {
+      "bottle.mp4": "6b2224826266ef9ebf3ff13127eb6437c026076732355e6683b1d4a9526a2499"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The gap between a vacuum flask's two walls contains almost no air. That slows heat transfer across it, so the drink stays hot longer.",
+    "sources": [
+      "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=154174&section=3.8",
+      "https://van.physics.illinois.edu/ask/listing/1680"
+    ],
+    "fact_checked": "2026-12-21",
+    "assets": {
+      "flask.mp4": "2b9f26ddcd9ac7a31420f6eb0ec8641d78e0c0ae4a626dcfbf63109f4838262f"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A suction cup pushes air out as it flattens, then higher outside pressure holds it against the surface. Peel the edge and air comes back in.",
+    "sources": [
+      "https://phys-office.phys.washington.edu/lectdemo/catalog.aspx"
+    ],
+    "fact_checked": "2026-12-21",
+    "assets": {
+      "suction.mp4": "66a89dd3aa497fac5be388e6fe8a5523fe33f66458c4e98dcb4c7c8a61b92de5"
+    }
+  }
+]
