@@ -1,0 +1,74 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "How does a ballpoint pen leave a clean line? The tiny metal ball rotates in its socket, picks up ink inside the tip, then transfers it onto the paper. Enlarged illustrative cutaway.",
+    "sources": [
+      "https://patents.google.com/patent/US5711626A/en",
+      "https://www.mikron.com/sites/default/files/financial-calendar/2023-02/mi_180309_gb_langversion_2017_en_web.pdf#page=14"
+    ],
+    "fact_checked": "2026-12-22",
+    "assets": {
+      "pen.mp4": "16d7e5f259458c1b6f38f7e0a260ad84a25c2c5771fe1ca8bd7330207c1aca63"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "In a traction elevator, a counterweight descends as the cab rises. Balancing much of the cab's load means the motor needs less energy. Simplified animation.",
+    "sources": [
+      "https://images.tuotetieto.fi/OM-01.03.100_en_B.1_main.pdf#page=23",
+      "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/92564854-2b7e-4f46-a05a-fdfbc5981730/content#page=184"
+    ],
+    "fact_checked": "2026-12-22",
+    "assets": {
+      "elevator.mp4": "287d23e705d2dba0766003eb528d9976525769c0eb38fe6a8dc57693114f2cd2"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "How does an electric kettle know when to stop? In many kettles, steam reaches a temperature-sensitive metal element. It changes shape and trips a switch, disconnecting the heater. Simplified animation.",
+    "sources": [
+      "https://patents.google.com/patent/GB2313482A/en",
+      "https://patents.google.com/patent/US20030095029A1/en"
+    ],
+    "fact_checked": "2026-12-22",
+    "assets": {
+      "kettle.mp4": "651afec7ffaafa78595167460081394be2b815c01056aaf536b4648fd6fd4eb1"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Why use sand to measure time? In a vented container, as water drains, falling pressure slows its flow. Sand through a sufficiently wide opening flows at a nearly constant rate until near the end. Simplified, accelerated demonstration.",
+    "sources": [
+      "https://www.nature.com/articles/ncomms15551",
+      "https://www.unav.edu/documents/14434042/33734073/Pong%C3%B3_2021_New_J._Phys._23_023001.pdf",
+      "https://doi.org/10.1119/1.4973527"
+    ],
+    "fact_checked": "2026-12-22",
+    "assets": {
+      "hourglass.mp4": "e2c370e9a3855385fa3065c2b5ee1eb24dd01e27e6463c4a1cfa34d1b8ec7e9c"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Why doesn't the tire empty when the pump comes off? Inside a Schrader valve, the air chuck depresses a pin to open the valve. A spring helps reseat the seal when the chuck is removed. Simplified animation.",
+    "sources": [
+      "https://schrader-pacific.com/products/industrial-aftermarket-mro/valve-cores/",
+      "https://patents.google.com/patent/US9272586B2/en",
+      "https://patents.google.com/patent/US12746893B2/en"
+    ],
+    "fact_checked": "2026-12-22",
+    "assets": {
+      "valve.mp4": "773c999ca3a652eb6a2b74e003b2730ead54eea3dec969615769d8e1d7535ed9"
+    }
+  }
+]
