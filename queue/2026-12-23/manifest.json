@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Why does a tape measure pull itself back in? Extending the tape winds up a spring. Releasing the tape lets that stored mechanical energy turn the reel in the opposite direction, winding the tape back inside. Simplified animated cutaway.",
+    "sources": [
+      "https://patents.google.com/patent/US6811109B1/en",
+      "https://patents.google.com/patent/US4687155A/en"
+    ],
+    "fact_checked": "2026-12-23",
+    "assets": {
+      "tape-measure.mp4": "6755634312e3dd1bea8de3752a524375c2aafe74ccaa42ce7128eb266c3dad9c"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A water strider stands on water without getting its feet wet. Its water-repelling, microscopic leg hairs help prevent wetting, and surface tension supports its weight on the curved water surface. It rows with its central legs to move. #Science #Nature #WaterStrider #Physics",
+    "sources": [
+      "https://www.nature.com/articles/432036a",
+      "https://www.nature.com/articles/nature01793"
+    ],
+    "fact_checked": "2026-12-23",
+    "assets": {
+      "water-strider.mp4": "90f904efb59cc7b2574ecc083b5cc2a591abf6702b85327dcd87ed589b95e8a9"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Chopping an onion breaks open its cells. Enzymes then produce a volatile sulfur compound that irritates your eyes; the resulting tears help wash it away. Original animation; molecular visuals are simplified.",
+    "sources": [
+      "https://www.nature.com/articles/419685a",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2492635/",
+      "https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-does-chopping-an-onion-make-you-cry/"
+    ],
+    "fact_checked": "2026-12-23",
+    "assets": {
+      "onion.mp4": "ded2a0bf660d85395d880a25626763144f22c291644d2d55974bf3004981d932"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "That tiny hole in an airplane window is deliberate. It lets cabin air equalize pressure between the two structural panes, so the outer pane normally carries the pressure difference. A separate scratch-protection liner faces passengers. Enlarged schematic, not to scale. Sources: Airbus Safety First and Smithsonian National Air and Space Museum.",
+    "sources": [
+      "https://safetyfirst.airbus.com/under-the-spotlights/",
+      "https://howthingsfly.si.edu/ask-an-explainer/why-dont-windows-planes-shatter-due-pressure-difference-inside-and-outside-cabin"
+    ],
+    "fact_checked": "2026-12-23",
+    "assets": {
+      "plane-window.mp4": "a6d38ecb9731bbd6d2a1409f63b64df47f641d91fcff7b73fc7c88e2a489e8e3"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Japan\u2019s superconducting maglev lifts as it gains speed. Moving onboard magnets induce current in coils lining the guideway, producing magnetic forces that support the train. Simplified illustrated cutaway; the gap is exaggerated for clarity.",
+    "sources": [
+      "https://global.jr-central.co.jp/en/company/_pdf/superconducting_maglev.pdf",
+      "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2024-12.pdf"
+    ],
+    "fact_checked": "2026-12-23",
+    "assets": {
+      "maglev.mp4": "34d5dabef8106d05874e9a014780c863da2293a9ff0298f7b70c65704a549dd5"
+    }
+  }
+]
