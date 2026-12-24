@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Hang a stationary bicycle wheel by one end of its axle and it flops down. Spin it first and its axle slowly circles the suspension point: gyroscopic precession. A real physics experiment, not a trick. #Science #Physics #Gyroscope #Engineering",
+    "sources": [
+      "https://www.exploratorium.edu/snacks/bicycle-wheel-gyro",
+      "https://openstax.org/books/university-physics-volume-1/pages/11-4-precession-of-a-gyroscope"
+    ],
+    "fact_checked": "2026-12-24",
+    "assets": {
+      "gyroscope.mp4": "83a3ff7f36fe4edde215742cf19e582dfa6341537f26bad19e3031a8c288f158"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Only three beads. Why do you see so many? Angled mirrors make the same objects appear again and again; turning the kaleidoscope changes their arrangement. #science #engineering #kaleidoscope",
+    "sources": [
+      "https://www.physics.wisc.edu/ingersollmuseum/exhibits/opticscolor/kaleidoscope/",
+      "https://maglabweb.magnet.fsu.edu/magnet-academy/try-this-at-home/diy-kaleidoscope/"
+    ],
+    "fact_checked": "2026-12-24",
+    "assets": {
+      "kaleidoscope.mp4": "e6d7ade61d8cf85144fe4b9859b1dcd0f0405d3151c95fe58e090a2dcd37a4d9"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Which spoon melts the butter first? Metal conducts heat much faster than wood. A tiny butter-and-bead test makes that difference visible. #science #physics #everydayscience",
+    "sources": [
+      "https://sprott.physics.wisc.edu/wop/HomeExperiments/",
+      "https://www.pa.uky.edu/~straley/THE/heat/cond0.htm"
+    ],
+    "fact_checked": "2026-12-24",
+    "assets": {
+      "spoons.mp4": "8d6bc53322d5969dc93762687cdec1775d9922a252ee8ca013183deb0e3c4ab8"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A bubble makes its own rainbow. Light reflects from its two surfaces, and certain colors cancel depending on the film thickness. #physics #science #soapbubble",
+    "sources": [
+      "https://www.exploratorium.edu/exhibits/soap-film-painting",
+      "https://www.exploratorium.edu/snacks/bubble-tray"
+    ],
+    "fact_checked": "2026-12-24",
+    "assets": {
+      "soap-bubble.mp4": "a734f5612d07c2c2a2812736507353315327fa15ca2d71f87da91dc7cd74d8ef"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Salt and ice can freeze ice cream without a freezer. Salt lowers water’s freezing point, and melting ice absorbs heat from the cream. The salted ice bath can get cold enough to freeze it. #science #icecream #howitworks",
+    "sources": [
+      "https://chem.washington.edu/lecture-demos/freezing-point-depression",
+      "https://van.physics.illinois.edu/ask/listing/1668",
+      "https://scienceinthecity.stanford.edu/resources/the-science-of-ice-cream/"
+    ],
+    "fact_checked": "2026-12-24",
+    "assets": {
+      "salt-ice-cream.mp4": "ebc7a5b49dfd062be6faf0e345c40f267d4aa51353b4e3497627677140bfa060"
+    }
+  }
+]
