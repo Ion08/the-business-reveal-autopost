@@ -1,0 +1,59 @@
+name: Recover five December 24 narrated studio Reels
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-five-studio-20261224.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Publish the verified missing slots only
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess, json
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-24"
+          def in_window():
+              now = datetime.now(publisher.TZ)
+              return now.date().isoformat() == day and (19,35) <= (now.hour,now.minute) < (23,50)
+          if not in_window() or publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Outside authorized date/window or wrong account")
+          files = [(f"queue/{day}/manifest.json","ae1af689522bc4001b4b387229bc644c05c57f62"),("editorial_publish.py","196c5282885fb0e86c08abb718f7a039c05e92f1")]
+          for file, sha in files:
+              if subprocess.check_output(["git","hash-object",file],text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; nothing published")
+          expected = json.loads('{"0":{"gyroscope.mp4":"83a3ff7f36fe4edde215742cf19e582dfa6341537f26bad19e3031a8c288f158"},"1":{"kaleidoscope.mp4":"e6d7ade61d8cf85144fe4b9859b1dcd0f0405d3151c95fe58e090a2dcd37a4d9"},"2":{"spoons.mp4":"8d6bc53322d5969dc93762687cdec1775d9922a252ee8ca013183deb0e3c4ab8"},"3":{"soap-bubble.mp4":"a734f5612d07c2c2a2812736507353315327fa15ca2d71f87da91dc7cd74d8ef"},"4":{"salt-ice-cream.mp4":"ebc7a5b49dfd062be6faf0e345c40f267d4aa51353b4e3497627677140bfa060"}}')
+          posts = {p["slot"]:p for p in publisher.validate(day)}
+          if set(posts) != set(range(5)):
+              raise SystemExit("Unexpected slot set")
+          for i,p in posts.items():
+              if p.get("kind") != "reel" or p.get("format") != publisher.STUDIO_FORMAT or p["assets"] != expected[str(i)]:
+                  raise SystemExit("Wrong format or pinned asset")
+              publisher.verify_reel_length(day,p)
+          for i in range(5):
+              if not in_window():
+                  raise SystemExit("Recovery window closed")
+              state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+              key = f"{day}/{i}"
+              if key in state:
+                  if state[key].get("status") != "published":
+                      raise SystemExit("Ambiguous existing state; do not retry")
+                  print("Existing published slot", key)
+                  continue
+              publisher.publish(day, posts[i], "034afc75fd74c68a7972db460eb410899452c0d5")
+          PY
