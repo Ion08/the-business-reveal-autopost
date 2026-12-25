@@ -1,0 +1,49 @@
+name: Recover Dec 25 Quiet Snow Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-quiet-snow-20261225.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ensure ffprobe is installed
+        run: command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Reconcile and publish only verified Quiet snow Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess, json
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-25"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not (20,20) <= (now.hour,now.minute) <= (23,50):
+              raise SystemExit("Outside authorized recovery window")
+          if publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account")
+          manifest = f"queue/{day}/manifest.json"
+          for file, sha in ((manifest, "8ea12d82e6edce977527275089f5b3d6c27a3635"), ("editorial_publish.py", "196c5282885fb0e86c08abb718f7a039c05e92f1")):
+              if subprocess.check_output(["git", "hash-object", file], text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed")
+          post = {p["slot"]:p for p in publisher.validate(day)}[4]
+          if post["kind"] != "reel" or post.get("format") != "short-film-studio-ink-v1" or post["assets"] != {"quiet-snow.mp4":"f6721572103561c2107a2c66c7297b0387a1b76d3839e8f22aeb38b97593d85b"}:
+              raise SystemExit("Unexpected asset")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          if f"{day}/4" in state:
+              print("Slot already recorded; no write.")
+              raise SystemExit(0)
+          publisher.verify_reel_length(day, post)
+          publisher.publish(day, post, "4c66c2d6e704cea3e2af0b584d4baedd383446cf")
+          PY
