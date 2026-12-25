@@ -1,0 +1,72 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A coin vanishes behind the rim of a cup. Add water without moving the cup or your eyes, and it comes back into view. Refraction bends light from the coin as it leaves the water, allowing the light to reach your eyes. The coin itself stays at the bottom. #EverydayScience #Physics",
+    "sources": [
+      "https://instructional-resources.physics.uiowa.edu/6a4240-refraction-penny-cup",
+      "https://physics.wwu.edu/refraction-re-appearing-penny"
+    ],
+    "fact_checked": "2026-12-25",
+    "assets": {
+      "coin-refraction.mp4": "04bfb9eb8872ac263640ade7b481e58a86caf62409ecc13d40ccdaa44d1284f4"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "An orange can pop a latex balloon. Its peel contains limonene, an oil that weakens stretched rubber until a tiny opening lets the pressurized air escape. A burst of chemistry! 🍊 #Science #EverydayScience #TheBusinessReveal",
+    "sources": [
+      "https://sciencemuseum.unav.edu/science-from-home/limoneno-un-arma-invisible",
+      "https://beam.berkeley.edu/lessons_archive/featured_final_lessons/final%20lessons%20not%20in%20use/chem_1a.pdf"
+    ],
+    "fact_checked": "2026-12-25",
+    "assets": {
+      "orange-balloon.mp4": "2732306e76ca359fca88d3286a1b6d2a55cafb5f47077fbec41794345a7c01a7"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Arctic reindeer have a seasonal mirror behind their retina: golden in summer, deep blue in winter. The shift is associated with increased retinal sensitivity in dark Arctic conditions. A visual explanation of the tapetum lucidum. #Reindeer #Science #Winter",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3826237/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9240676/"
+    ],
+    "fact_checked": "2026-12-25",
+    "assets": {
+      "reindeer-eyes.mp4": "71660f9596bb465368228b5e5fa443afb2963e3f5038608e056d94db0f590297"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "One bulb failed. Why are the others still lit? In many traditional incandescent mini-light strings, a tiny internal shunt gives current another route when the filament breaks. Not every set uses this design. #ChristmasLights #EverydayScience",
+    "sources": [
+      "https://www.energy.gov/articles/how-do-holiday-lights-work",
+      "https://www.christmas-light-source.com/blogs/articles/if-a-mini-light-bulb-burns-out-will-the-rest-stay-lit"
+    ],
+    "fact_checked": "2026-12-25",
+    "assets": {
+      "christmas-lights.mp4": "66768bed7a9ca541ffbf6982e2fcb68656a79af9bbe92f21303ccd0b684a09cc"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Ever noticed how quiet the city feels after a fresh snowfall? Fluffy snow has tiny spaces between its ice grains that absorb some of the sound instead of bouncing it back. A frozen crust can reflect sound more readily. #Snow #Science #EverydayScience #TheBusinessReveal",
+    "sources": [
+      "https://nsidc.org/learn/parts-cryosphere/snow/science-snow",
+      "https://nsidc.org/learn/parts-cryosphere/snow/quick-facts-about-snow"
+    ],
+    "fact_checked": "2026-12-25",
+    "assets": {
+      "quiet-snow.mp4": "f6721572103561c2107a2c66c7297b0387a1b76d3839e8f22aeb38b97593d85b"
+    }
+  }
+]
