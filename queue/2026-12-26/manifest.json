@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "That wet ring is not a leak. When humid air cools on the outside of a chilled glass, water vapor condenses into droplets. They merge, run down the glass, and collect around its base. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+      "https://www.noaa.gov/jetstream/ll-sweatin"
+    ],
+    "fact_checked": "2026-12-26",
+    "assets": {
+      "cold-glass-condensation.mp4": "c0b27befc14627e482f2691748535f1ebb833c6ff4d3dbdc8f5f17dc02b69539"
+    }
+  },
+  {
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fact_checked": "2026-12-26",
+    "slot": 1,
+    "caption": "Why does a spinning coin wobble faster just before stopping? Friction drains its energy. The coin tilts flatter, while its contact edge circles faster, until the coin falls flat. The wobble speeds up, not the coin's spin itself. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.69.056610",
+      "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.66.045102"
+    ],
+    "assets": {
+      "coin-wobble.mp4": "2939f8adb8a336158ba3d7b8876fce8b6b68633fb15d23b7bb0901af0139829b"
+    }
+  },
+  {
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fact_checked": "2026-12-26",
+    "slot": 2,
+    "caption": "Two identical sheets of paper weigh the same, but crumple one into a ball and drop them together. The flatter sheet presents more area to the air and usually falls more slowly. Same gravity, different drag. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://demoweb.physics.ucla.edu/node/413",
+      "https://www.nasa.gov/stem-content/slowing-down-in-space-hands-on-activity/",
+      "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/"
+    ],
+    "assets": {
+      "paper-air-drag.mp4": "87470915360e291ab4b8913add7354aa17fc79453aeb5ea15d50b9ce04b248bd"
+    }
+  },
+  {
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fact_checked": "2026-12-26",
+    "slot": 3,
+    "caption": "Why does your microwave spin the plate? Reflected microwaves create hotter and cooler regions in the oven. Rotating the food moves different parts through those regions and helps it heat more evenly. It doesn't guarantee uniform heating. #EverydayScience #Microwave #Physics #TheBusinessReveal",
+    "sources": [
+      "https://galileo.phys.virginia.edu/classes/106/1995/omp/032095.html",
+      "https://digitalcommons.unl.edu/biosysengpres/55/"
+    ],
+    "assets": {
+      "microwave-turntable.mp4": "43f077743bc43671af4c02d6ca9d0e89c4d78233a95d2ccb641a72b767d15a70"
+    }
+  },
+  {
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fact_checked": "2026-12-26",
+    "slot": 4,
+    "caption": "In 1665, Robert Hooke described the tiny honeycomb-like chambers he saw in a thin slice of cork under his microscope. He called them cells. This is an original animated dramatization, not a historical recording. #ScienceHistory #Microscopy #TheBusinessReveal",
+    "sources": [
+      "https://www.gutenberg.org/cache/epub/15491/pg15491-images.html",
+      "https://www.nlm.nih.gov/exhibition/hooke/index.html"
+    ],
+    "assets": {
+      "hooke-cork-cells.mp4": "be4f975671e7dd73ace68b9b06c57e3a4ed553be4df4231661cc9c285f55ce3e"
+    }
+  }
+]
