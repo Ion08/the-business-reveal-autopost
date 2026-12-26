@@ -1,0 +1,51 @@
+name: Recover Dec 26 condensation Reel after raw delivery failure
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-condensation-20261226-retry.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Reconcile and publish only the verified condensation Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import json
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-26"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ((12, 20) <= (now.hour, now.minute) < (23, 50)):
+              raise SystemExit("Outside the authorized recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account or repository")
+          manifest = f"queue/{day}/manifest.json"
+          for file, sha in ((manifest, "6f470c600bcbb17472e9a1807d97c584827544f2"), ("editorial_publish.py", "196c5282885fb0e86c08abb718f7a039c05e92f1")):
+              if subprocess.check_output(["git", "hash-object", file], text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; nothing published")
+          queue = {p["slot"]: p for p in publisher.validate(day)}
+          post = queue[0]
+          if post["kind"] != "reel" or post.get("format") != "short-film-studio-ink-v1" or post["assets"] != {"cold-glass-condensation.mp4":"c0b27befc14627e482f2691748535f1ebb833c6ff4d3dbdc8f5f17dc02b69539"}:
+              raise SystemExit("Unexpected asset or format")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          if f"{day}/0" in state:
+              print("A publisher already recorded this slot; recovery did not write.")
+              raise SystemExit(0)
+          publisher.verify_reel_length(day, post)
+          publisher.publish(day, post, "28b48ec5ec371484aecc035ef0a7d296636646e8")
+          PY
