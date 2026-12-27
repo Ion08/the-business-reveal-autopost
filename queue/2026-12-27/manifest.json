@@ -1,0 +1,73 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Why does toast turn brown? Heating bread drives reactions between reducing sugars and amino acids. The Maillard reaction creates brown pigments and flavor/aroma compounds. The molecular animation is a simplified illustration. #EverydayScience #FoodScience #TheBusinessReveal",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0023643818304225",
+      "https://www.sciencedirect.com/science/article/abs/pii/S0308814620315776",
+      "https://pubs.acs.org/doi/10.1021/acs.jafc.7b00882"
+    ],
+    "fact_checked": "2026-12-27",
+    "assets": {
+      "why-toast-browns.mp4": "c9b455016ef7207a779a60d13bdbab7758f2964dd5056cd92948b9fb0b87f3a3"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Rub a balloon against dry hair and electrons can move from hair to rubber. The opposite electrical charges attract, making strands rise toward the balloon. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://circus.physics.ucsb.edu/2021/01/04/balloons-and-static-electricity/",
+      "https://cdn.vanderbilt.edu/vu-my/wp-content/uploads/sites/942/2013/08/03193336/Phys-1602L-Lab-Manual-Spring-2019-labs-1-and-2.pdf"
+    ],
+    "fact_checked": "2026-12-27",
+    "assets": {
+      "balloon-hair-static.mp4": "eecbcd957a19367221eabd14439768c800a4558886aecb3746c31a18bdf366c7"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Try this with a ruler on the edge of a desk. Shorten the free part and it vibrates faster, producing a higher pitch. Extend it farther and it vibrates slower, producing a lower pitch. The illustration slows the flex so you can see it. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://instructional-resources.physics.uiowa.edu/3d4018-musical-ruler-musical-strips",
+      "https://www.unco.edu/nhs/science/pdf/demos/icedemo96.pdf#page=15"
+    ],
+    "fact_checked": "2026-12-27",
+    "assets": {
+      "ruler-pitch.mp4": "a9e8e928e308da505aeb7a48db01d7faa7a30bca50d65af581a082250c6bafe2"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Spin the case of a compass and the red needle turns back: the needle is a tiny magnet that aligns with the horizontal component of Earth’s local magnetic field. Magnetic north is not necessarily true geographic north; the angular difference is magnetic declination. Illustrative needle motion, not a measured field map. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://www.usgs.gov/programs/geomagnetism/introduction-geomagnetism",
+      "https://www.ncei.noaa.gov/products/magnetic-declination"
+    ],
+    "fact_checked": "2026-12-27",
+    "assets": {
+      "compass-magnetic-north.mp4": "15a6667136819f545c8f1e55c952364907ac5f07dfedcee86a74c2105211bddb"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "An octopus can escape a predator by squirting ink. The dark cloud forms a temporary visual barrier, giving the octopus a chance to jet away. Original animated illustration. #AnimalScience #OceanLife #TheBusinessReveal",
+    "sources": [
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-pacific-octopus",
+      "https://nationalzoo.si.edu/news/new-giant-pacific-octopus-smithsonians-national-zoo-needs-name"
+    ],
+    "fact_checked": "2026-12-27",
+    "assets": {
+      "octopus-ink-escape.mp4": "6566407bf7b205e5a952676bb1fc06dc636734e898b950cc357a40b7676cd261"
+    }
+  }
+]
