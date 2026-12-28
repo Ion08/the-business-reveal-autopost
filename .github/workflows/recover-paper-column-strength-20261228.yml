@@ -1,0 +1,51 @@
+name: Recover Dec 28 paper column strength Reel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-paper-column-strength-20261228.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Reconcile and publish only the verified paper column strength Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import json
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-28"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ((16, 20) <= (now.hour, now.minute) < (17, 35)):
+              raise SystemExit("Outside the authorized recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal":
+              raise SystemExit("Wrong account or repository")
+          manifest = f"queue/{day}/manifest.json"
+          for file, sha in ((manifest, "2ada9a380008af4a8e003e64df1881db1219dc84"), ("editorial_publish.py", "196c5282885fb0e86c08abb718f7a039c05e92f1")):
+              if subprocess.check_output(["git", "hash-object", file], text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; nothing published")
+          queue = {p["slot"]: p for p in publisher.validate(day)}
+          post = queue[2]
+          if post["kind"] != "reel" or post.get("format") != "short-film-studio-ink-v1" or post["assets"] != {"paper-column-strength.mp4":"4b912ff08291f65fda160a267a7e2ab3a89a9c5c0d7f7c4474d0cea8881ad9b9"}:
+              raise SystemExit("Unexpected asset or format")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          if f"{day}/2" in state:
+              print("A publisher already recorded this slot; recovery did not write.")
+              raise SystemExit(0)
+          publisher.verify_reel_length(day, post)
+          publisher.publish(day, post, "43c14eb3d3303a95528f1d2af8f1662c11625a67")
+          PY
