@@ -1,0 +1,74 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Would you expect it to fall? Interlock a fork and spoon, wedge a toothpick between the tines, then balance the toothpick on a sturdy glass rim. The combined center of mass lies below the support, so a small disturbance tends to restore the balance. Original animated illustration. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://science.clemson.edu/physics/labs/Demo_Web/Demos/1j20.20.htm",
+      "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+    ],
+    "fact_checked": "2026-12-28",
+    "assets": {
+      "fork-spoon-balance.mp4": "a029cf286cf1c53cdaabda273f22d2e043e0283457be06cce3245d353eb0f169"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "A water droplet can skate across a sufficiently hot pan: vapor generated below it supports the droplet and reduces direct heat transfer, slowing evaporation. This is the Leidenfrost effect. The illustrated drop and vapor gap are enlarged for clarity. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/leidenfrost-drops-cooling-surfaces-theory-and-interferometric-measurement/6F73E245200555CDB43E06B568E590A2",
+      "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.127.104501"
+    ],
+    "fact_checked": "2026-12-28",
+    "assets": {
+      "leidenfrost-dancing-drop.mp4": "88e0ff3bca655df9739d623aa39b50f3e51ddcdbd83451301ccb4f107222b69b"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "Can one sheet of paper hold a book? A flat sheet standing on its edge buckles easily. Roll that same sheet into a cylinder and tape its seam: the curved cross-section can resist bending and buckling under an evenly centered load. The weight it supports depends on the paper, height and construction. Original animated demonstration. #Engineering #EverydayScience #TheBusinessReveal",
+    "sources": [
+      "https://engineering.jhu.edu/sabes/wp-content/uploads/2015/07/Cardboard-Constructions-1-of-2.pdf#page=27",
+      "https://teachersinstitute.yale.edu/curriculum/units/2006/4/06.04.06/13",
+      "https://www.usna.edu/STEM/_files/documents/Math_Activities/Pillars_of_Strength.pdf#page=1"
+    ],
+    "fact_checked": "2026-12-28",
+    "assets": {
+      "paper-column-strength.mp4": "4b912ff08291f65fda160a267a7e2ab3a89a9c5c0d7f7c4474d0cea8881ad9b9"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "The first UPC retail checkout scan was a 10-pack of Wrigley's Juicy Fruit gum at Marsh Supermarket in Troy, Ohio, on June 26, 1974. It cost 67 cents. A computer used the code to look up the item and its price instead of relying on manual entry. Original illustrated dramatization. #BusinessHistory #Barcodes #TheBusinessReveal",
+    "sources": [
+      "https://www.gs1.org/docs/media_centre/gs1pr_260614_first_barcode_scan.pdf",
+      "https://www.americanhistory.si.edu/ne/collections/object/nmah_892778"
+    ],
+    "fact_checked": "2026-12-28",
+    "assets": {
+      "first-upc-gum.mp4": "3672c355409b149906fa25ddf6135c28a53c97244b2605b9d8cd2144ac19c113"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "caption": "How does a fish catch a bug above the water? Archerfish can spit a jet of water to knock insects from overhanging vegetation, then catch the fallen prey. Original animated illustration. #AnimalScience #Archerfish #TheBusinessReveal",
+    "sources": [
+      "https://australian.museum/learn/animals/fishes/banded-archerfish-toxotes-jaculatrix/",
+      "https://animals.sandiegozoo.org/animals/banded-archer-fish",
+      "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+    ],
+    "fact_checked": "2026-12-28",
+    "assets": {
+      "archerfish-water-jet.mp4": "88071253cb85e32bacb45e45be41863f845d1ced3bee8a9bfb6980a7c6812dd9"
+    }
+  }
+]
