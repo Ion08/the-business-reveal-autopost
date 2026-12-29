@@ -1,0 +1,77 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-serial-v2",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 1,
+    "part_total": 5,
+    "fictional": true,
+    "caption": "Part 1 of 5 | The Million Dollar Choice (Fiction). A million dollars lands in your account, but the price is nineteen years of your life. Would you tear the letter? Part 2 is next.",
+    "fact_checked": "2026-12-29",
+    "sources": [],
+    "assets": {
+      "million-dollar-part-1.mp4": "c12ab0d4518ac022cedb47889795a39216300327cff1cec3b7c82bba4f7a3bce"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-serial-v2",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 2,
+    "part_total": 5,
+    "fictional": true,
+    "caption": "Part 2 of 5 | The Million Dollar Choice (Fiction). He thought the money would save his mother. Then she recognizes the seal. Part 3 is next.",
+    "fact_checked": "2026-12-29",
+    "sources": [],
+    "assets": {
+      "million-dollar-part-2.mp4": "7a6453f402eb8c1a1237acd8fb8616c5a2575d19ce218df0dff87867ce45bb4a"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-serial-v2",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 3,
+    "part_total": 5,
+    "fictional": true,
+    "caption": "Part 3 of 5 | The Million Dollar Choice (Fiction). Twenty years earlier, a mother made an impossible choice for her child. Part 4 is next.",
+    "fact_checked": "2026-12-29",
+    "sources": [],
+    "assets": {
+      "million-dollar-part-3.mp4": "4da5ac2d906c642dab3967608700aadc4eee7b1fc18ca4b1fcc7d58f7185b69b"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-serial-v2",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 4,
+    "part_total": 5,
+    "fictional": true,
+    "caption": "Part 4 of 5 | The Million Dollar Choice (Fiction). Midnight is seconds away. His mother asks him to choose his future. Part 5 is next.",
+    "fact_checked": "2026-12-29",
+    "sources": [],
+    "assets": {
+      "million-dollar-part-4.mp4": "746a92558ec98ac5def6f99a69c1f58927be435378a4768d94c8b73e02eef7ad"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-serial-v2",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 5,
+    "part_total": 5,
+    "fictional": true,
+    "caption": "Part 5 of 5 | The Million Dollar Choice (Fiction). What happens after the letter is torn? The final chapter is about something money cannot buy.",
+    "fact_checked": "2026-12-29",
+    "sources": [],
+    "assets": {
+      "million-dollar-part-5.mp4": "8e3aa5c6ae4c9cd46dacff0dbb06afe75b3e34ce084aad4889162ec58d069d53"
+    }
+  }
+]
