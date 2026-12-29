@@ -23,6 +23,8 @@ KINDS = ("reel",) * len(SLOTS)
 STUDIO_FORMAT = "short-film-studio-ink-v1"
 SERIAL_FORMAT = "short-film-studio-serial-v2"
 SERIAL_FROM = "2026-12-29"
+SERIAL_TO = "2026-12-29"
+SHORT_RETURN_FROM = "2026-12-30"
 LEGACY_MAX_BYTES = 12_000_000
 SERIAL_MAX_BYTES = 24_000_000
 REELS_ONLY_FROM = "2026-12-17"
@@ -73,7 +75,7 @@ def wait_ready(i, serial=False):
 
 
 def is_serial(day):
-    return day >= SERIAL_FROM
+    return SERIAL_FROM <= day <= SERIAL_TO
 
 
 def expected_format(day):
@@ -92,8 +94,8 @@ def validate(day):
     posts = json.loads(manifest.read_text())
     kinds = KINDS if day >= REELS_ONLY_FROM else LEGACY_KINDS
     serial = is_serial(day)
-    if serial and (not isinstance(posts, list) or len(posts) != len(SLOTS)):
-        raise ValueError("Stage all five serial episodes together")
+    if (serial or day >= SHORT_RETURN_FROM) and (not isinstance(posts, list) or len(posts) != len(SLOTS)):
+        raise ValueError("Stage all five daily Reels together")
     slots = set()
     captions = set()
     used_assets = set()
@@ -131,6 +133,16 @@ def validate(day):
                 raise ValueError("Fiction must be disclosed in each episode caption")
             if not re.search(r"\bpart\s+" + str(i + 1) + r"\b", cap, re.I):
                 raise ValueError("Caption must clearly number this part")
+        elif day >= SHORT_RETURN_FROM:
+            if type(p.get("fictional")) is not bool:
+                raise ValueError("Explicit factual/fictional flag required for short reels")
+            sources = p.get("sources")
+            if not isinstance(sources, list) or (not p["fictional"] and not sources):
+                raise ValueError("Factual shorts require primary source links")
+            if any(not isinstance(u, str) or urlparse(u).scheme != "https" or not urlparse(u).hostname for u in sources):
+                raise ValueError("Source links must be valid HTTPS URLs")
+            if p["fictional"] and not re.search(r"\bfiction(?:al)?\b", cap, re.I):
+                raise ValueError("Fiction must be disclosed in the caption")
         elif not p["sources"] or any(urlparse(u).scheme != "https" or not urlparse(u).hostname for u in p["sources"]):
             raise ValueError("Source links required")
         suffix = "mp4" if p["kind"] == "reel" else "jpg"
@@ -142,14 +154,16 @@ def validate(day):
             file = root / name
             if not file.is_file() or not 0 < file.stat().st_size <= asset_limit(day) or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
                 raise ValueError("Invalid staged asset or hash")
-            if serial and digest in used_digests:
-                raise ValueError("Duplicate serial video content")
+            if (serial or day >= SHORT_RETURN_FROM) and digest in used_digests:
+                raise ValueError("Duplicate video content")
             used_assets.add(name)
             used_digests.add(digest)
         slots.add(i)
         captions.add(cap)
-        if serial:
+        if serial or day >= SHORT_RETURN_FROM:
             verify_reel_length(day, p)
+    if day >= SHORT_RETURN_FROM and (not isinstance(posts, list) or slots != set(range(len(SLOTS)))):
+        raise ValueError("Stage five new short Reels together")
     if serial and (slots != set(range(len(SLOTS))) or len(story_ids) != 1 or len(fiction_flags) != 1):
         raise ValueError("One complete, coherent five-part series per day is required")
     return posts
@@ -219,6 +233,18 @@ def verify_reel_length(day, post):
                 raise ValueError("Serial episodes require portrait 9:16, at least 540x960")
             if max(durations) - min(durations) > 0.5:
                 raise ValueError("Serial episode stream lengths differ materially")
+        elif day >= SHORT_RETURN_FROM:
+            if not all(8 <= d < 12.0 for d in durations):
+                raise ValueError("Short Reels must run 8–under 12 seconds")
+            video = next(s for s in streams if s["codec_type"] == "video")
+            audio = next(s for s in streams if s["codec_type"] == "audio")
+            if video["codec_name"] != "h264" or audio["codec_name"] != "aac":
+                raise ValueError("Short Reels require H.264/AAC")
+            width, height = video["width"], video["height"]
+            if not (width >= 540 and height >= 960 and width * 16 == height * 9):
+                raise ValueError("Short Reels require portrait 9:16, at least 540x960")
+            if max(durations) - min(durations) > 0.5:
+                raise ValueError("Short Reel stream lengths differ materially")
         elif not all(0 < d < 12.0 for d in durations):
             raise ValueError("Studio Reel runtime must be strictly under 12 seconds")
     except (OSError, KeyError, TypeError, subprocess.SubprocessError) as exc:
@@ -260,6 +286,8 @@ def verify_serial_predecessors(day, queue, p, state):
 
 
 def publish(day, p, rev):
+    if is_serial(day):
+        raise ValueError("Long serial publishing stopped by owner on Dec 29; no remaining episodes may be published")
     if p.get("kind") != "reel" or p.get("format") != expected_format(day):
         raise ValueError("Only Short Film Studio Reels may be published")
     key = f"{day}/{p['slot']}"
@@ -270,7 +298,8 @@ def publish(day, p, rev):
             return
         raise ValueError("Unresolved publishing attempt; inspect Instagram before retrying")
     serial = is_serial(day)
-    meta = serial_metadata(p) if serial else {}
+    short = day >= SHORT_RETURN_FROM
+    meta = serial_metadata(p) if serial else ({"format":p["format"], "asset_sha256":next(iter(p["assets"].values()))} if short else {})
     if serial:
         queue = validate(day)
         if p not in queue:
@@ -278,6 +307,15 @@ def publish(day, p, rev):
         prior_ids, prior_links = verify_serial_predecessors(day, queue, p, state)
     else:
         prior_ids, prior_links = set(), set()
+        if short:
+            if p not in validate(day):
+                raise ValueError("Short Reel is not in the validated daily queue")
+            for state_key, entry in state.items():
+                if state_key.startswith(day + "/"):
+                    if entry.get("status") != "published":
+                        raise ValueError("Unresolved daily publishing attempt; inspect before continuing")
+                    prior_ids.add(entry.get("id"))
+                    prior_links.add(entry.get("permalink"))
     verify_reel_length(day, p)
     q = account()
     used,total = q.get("quota_usage"),(q.get("config") or {}).get("quota_total")
@@ -292,8 +330,8 @@ def publish(day, p, rev):
                 raise ValueError(f"Serial part {slot + 1} is not present in the verified live feed")
     matched = next((x for x in previous if x.get("caption") == p["caption"] and x.get("permalink")), None)
     if matched:
-        if serial and (not valid_reel_permalink(matched["permalink"]) or ident(matched) in prior_ids or matched["permalink"] in prior_links):
-            raise ValueError("Existing Instagram media is not a distinct verified serial reel")
+        if (serial or short) and (not valid_reel_permalink(matched["permalink"]) or ident(matched) in prior_ids or matched["permalink"] in prior_links):
+            raise ValueError("Existing Instagram media is not a distinct verified reel")
         state[key] = {"status":"published","permalink":matched["permalink"],"id":ident(matched), **meta}
         save(state)
         print(f"VERIFIED_EXISTING {key} {matched['permalink']}")
@@ -314,8 +352,8 @@ def publish(day, p, rev):
         time.sleep(4)
     if not post.get("permalink") or post.get("username", ACCOUNT) != ACCOUNT:
         raise ValueError("Instagram publication permalink not verified")
-    if serial and (not valid_reel_permalink(post["permalink"]) or mid in prior_ids or post["permalink"] in prior_links):
-        raise ValueError("Instagram returned a non-reel or duplicate serial media")
+    if (serial or short) and (not valid_reel_permalink(post["permalink"]) or mid in prior_ids or post["permalink"] in prior_links):
+        raise ValueError("Instagram returned a non-reel or duplicate media")
     state[key] = {"status":"published","permalink":post["permalink"],"id":mid, **meta}
     save(state)
     print(f"VERIFIED_PUBLISHED {key} {post['permalink']}")
@@ -347,6 +385,9 @@ def main():
     cron = os.getenv("EDITORIAL_CRON", "")
     if os.getenv("GITHUB_EVENT_NAME") != "schedule" or os.getenv("GITHUB_RUN_ATTEMPT") != "1" or cron not in {f"35 {h} * * *" for h in SLOTS}:
         raise ValueError("Live publishing requires its first scheduled invocation")
+    if is_serial(day):
+        print("Long serial publishing stopped; preserve already published episodes, no additional long Reels")
+        return
     i = due(now)
     if day < REELS_ONLY_FROM or i is None or cron != f"35 {SLOTS[i]} * * *":
         print("No due Short Film Studio Reel for this invocation")
