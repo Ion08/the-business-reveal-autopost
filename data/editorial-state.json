@@ -471,5 +471,13 @@
     "part": 2,
     "part_total": 5,
     "asset_sha256": "7a6453f402eb8c1a1237acd8fb8616c5a2575d19ce218df0dff87867ce45bb4a"
+  },
+  "2026-12-29/2": {
+    "status": "attempting",
+    "container": "18137181262871772",
+    "story_id": "2026-12-29-million-dollar-choice",
+    "part": 3,
+    "part_total": 5,
+    "asset_sha256": "4da5ac2d906c642dab3967608700aadc4eee7b1fc18ca4b1fcc7d58f7185b69b"
   }
 }
