@@ -1,0 +1,43 @@
+name: Verify Dec 29 part 1 live
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-live-serial-20261229-part1.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify account and media membership (read only)
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          import editorial_publish as p
+          if datetime.now(p.TZ).date().isoformat() != "2026-12-29":
+              raise SystemExit("Outside authorized day")
+          if subprocess.check_output(["git","hash-object","editorial_publish.py"],text=True).strip() != "c5f36b9e9e9c9337d368936d97c4e91c9b8e5821":
+              raise SystemExit("Publisher input changed")
+          me=p.req("GET","me",{"fields":"user_id,username"})
+          if str(me.get("user_id") or me.get("id")) != p.IG or me.get("username") != "thebusinessreveal":
+              raise SystemExit("Wrong account")
+          state=json.loads(p.STATE.read_text()).get("2026-12-29/0",{})
+          media_id="18620187715071703"
+          permalink="https://www.instagram.com/reel/Dhh2qlmO4cm/"
+          if state.get("status")!="published" or state.get("id")!=media_id or state.get("permalink")!=permalink:
+              raise SystemExit("State changed, no write")
+          feed=p.req("GET",p.IG+"/media",{"fields":"id,permalink,media_product_type,timestamp","limit":50}).get("data",[])
+          target=next((m for m in feed if str(m.get("id"))==media_id and m.get("permalink")==permalink and m.get("media_product_type")=="REELS"),None)
+          if not target:
+              raise SystemExit("Reel not found in current account feed; no write")
+          print("LIVE_FEED_VERIFIED",permalink,target.get("timestamp","unknown"))
+          PY
