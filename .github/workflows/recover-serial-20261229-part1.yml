@@ -1,0 +1,49 @@
+name: Recover Dec 29 serial part 1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-serial-20261229-part1.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Verify and recover earliest missing serial episode
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-29"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ( (12,20) <= (now.hour,now.minute) <= (13,15) ):
+              raise SystemExit("Outside authorized same-day recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal" or publisher.SERIAL_FORMAT != "short-film-studio-serial-v2":
+              raise SystemExit("Wrong account or format")
+          for file, sha in (("queue/2026-12-29/manifest.json", "a985604ce859b905fed93b78801e4db9faeb0bc2"), ("editorial_publish.py", "c5f36b9e9e9c9337d368936d97c4e91c9b8e5821")):
+              if subprocess.check_output(["git","hash-object",file],text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; nothing published")
+          queue = {p["slot"]:p for p in publisher.validate(day)}
+          post = queue[0]
+          if (post.get("kind"),post.get("format"),post.get("story_id"),post.get("part"),post.get("part_total"),post.get("fictional"),post.get("assets")) != ("reel","short-film-studio-serial-v2","2026-12-29-million-dollar-choice",1,5,True,{"million-dollar-part-1.mp4":"c12ab0d4518ac022cedb47889795a39216300327cff1cec3b7c82bba4f7a3bce"}):
+              raise SystemExit("Unexpected serial episode")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          if any(key.startswith(day + "/") for key in state):
+              print("A publisher already recorded an episode/attempt; recovery did not write.")
+              raise SystemExit(0)
+          publisher.verify_serial_predecessors(day, list(queue.values()), post, state)
+          publisher.publish(day, post, "236df695aca4f26c9583661c7e14971e262a1679")
+          PY
