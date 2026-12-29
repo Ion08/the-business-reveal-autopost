@@ -1,0 +1,64 @@
+name: Verify short Reel return safely
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-short-return-20261229.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate date gates and ten-second media contract without Instagram
+        run: |
+          python3 - <<'PY'
+          import os, json, hashlib, tempfile, subprocess
+          from pathlib import Path
+          from unittest.mock import patch
+          import editorial_publish as p
+          if subprocess.check_output(["git","hash-object","editorial_publish.py"],text=True).strip() != "ee0f483e78a97de927ab081296e3c11e7e4e80a0":
+              raise RuntimeError("Unexpected publisher")
+          assert p.is_serial("2026-12-29") and not p.is_serial("2026-12-30")
+          assert p.expected_format("2026-12-30")=="short-film-studio-ink-v1"
+          with patch.object(p,"req",side_effect=AssertionError("No network writes permitted")):
+              try: p.publish("2026-12-29", {}, "")
+              except ValueError as e: assert "stopped by owner" in str(e)
+              else: raise AssertionError("Serial halt failed")
+          def probe(d):
+              return json.dumps({"format":{"duration":str(d)},"streams":[{"codec_type":"video","codec_name":"h264","duration":str(d),"width":720,"height":1280},{"codec_type":"audio","codec_name":"aac","duration":str(d)}]})
+          def reject(call, reason):
+              try: call()
+              except ValueError as e: assert reason in str(e), str(e)
+              else: raise AssertionError("Should reject "+reason)
+          day="2026-12-30"
+          with tempfile.TemporaryDirectory() as tmp:
+              os.chdir(tmp)
+              root=Path("queue")/day; root.mkdir(parents=True)
+              posts=[]
+              for i in range(5):
+                  name=f"test-{i}.mp4"; data=f"mock video {i}".encode(); (root/name).write_bytes(data)
+                  posts.append({"slot":i,"kind":"reel","format":p.STUDIO_FORMAT,"fictional":True,"caption":f"Fiction: example {i}","fact_checked":day,"sources":[],"assets":{name:hashlib.sha256(data).hexdigest()}})
+              manifest=root/"manifest.json"
+              def save(): manifest.write_text(json.dumps(posts))
+              save()
+              with patch.object(p.subprocess,"check_output",return_value=probe(10)):
+                  assert len(p.validate(day))==5
+                  posts[4]["fictional"]=False; save()
+                  reject(lambda:p.validate(day),"Factual shorts require")
+                  posts[4]["fictional"]=True; posts[4]["caption"]="unlabelled"; save()
+                  reject(lambda:p.validate(day),"Fiction must be disclosed")
+                  posts[4]["caption"]="Fiction: example 4"; save()
+                  posts.pop();save()
+                  reject(lambda:p.validate(day),"Stage all five")
+              for duration in [7.99,12.0,60]:
+                  with patch.object(p.subprocess,"check_output",return_value=probe(duration)):
+                      reject(lambda:p.verify_reel_length(day,posts[0]),"8–under 12")
+              with patch.object(p.subprocess,"check_output", return_value=probe(10)):
+                  p.verify_reel_length(day,posts[0])
+          print("PASS: serial halt, short format/date, five-entry gate, fiction/source disclosure, and measured 8–under 12s validation; no Instagram network calls.")
+          PY
