@@ -473,8 +473,9 @@
     "asset_sha256": "7a6453f402eb8c1a1237acd8fb8616c5a2575d19ce218df0dff87867ce45bb4a"
   },
   "2026-12-29/2": {
-    "status": "attempting",
-    "container": "18137181262871772",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhiR64-t7dP/",
+    "id": "18141460474634924",
     "story_id": "2026-12-29-million-dollar-choice",
     "part": 3,
     "part_total": 5,
