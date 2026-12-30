@@ -510,8 +510,9 @@
     "asset_sha256": "b97511f0d61dcb81fe53423a09e78082b2eb39ca7596d046224c04474693915d"
   },
   "2026-12-30/4": {
-    "status": "attempting",
-    "container": "18137386795871772",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhlSI4TBFkS/",
+    "id": "18116250701616439",
     "format": "short-film-studio-ink-v1",
     "asset_sha256": "58cfafe2b1082f30b14f8bb9c53bb486d5e167c86a0b9fc374f63063fbdbf805"
   }
