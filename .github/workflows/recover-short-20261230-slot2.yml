@@ -1,0 +1,49 @@
+name: Recover Dec 30 short slot 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-short-20261230-slot2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Verify and recover earliest missing short
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-30"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ((16,20) <= (now.hour,now.minute) <= (17,15)):
+              raise SystemExit("Outside authorized same-day recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal" or publisher.expected_format(day) != "short-film-studio-ink-v1" or publisher.is_serial(day):
+              raise SystemExit("Wrong account or format")
+          for file, sha in (("queue/2026-12-30/manifest.json","816db828b83fa106c2f910fbc46154c97f13e367"),("editorial_publish.py","ee0f483e78a97de927ab081296e3c11e7e4e80a0")):
+              if subprocess.check_output(["git","hash-object",file],text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; no write")
+          queue = {p["slot"]:p for p in publisher.validate(day)}
+          post = queue[2]
+          if (post.get("kind"),post.get("format"),post.get("fictional"),post.get("assets")) != ("reel","short-film-studio-ink-v1",True,{"umbrella-wallet.mp4":"764cafbd8ab7901074316ec551c0456af78694ec5477ef38c09d6b850d39a5a6"}):
+              raise SystemExit("Unexpected short Reel")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          expected = {"2026-12-30/0":{"status":"published","permalink":"https://www.instagram.com/reel/DhkbXvhhQv3/","id":"18135003841873008","format":"short-film-studio-ink-v1","asset_sha256":"a4aa01484a8aee305d224ae737644a37b8afa93176c131c77831f36974cb0903"},"2026-12-30/1":{"status":"published","permalink":"https://www.instagram.com/reel/Dhko7cDK3Ip/","id":"18354996619255402","format":"short-film-studio-ink-v1","asset_sha256":"7b6d5ae970fb82ebd2a6b52ec9e243121c2225e5b6d86df468cc98866036799c"}}
+          if {key: entry for key, entry in state.items() if key.startswith(day + "/")} != expected:
+              print("Same-day verified state changed; no write.")
+              raise SystemExit(0)
+          publisher.publish(day,post,"69baf637ab967eb33feafeec5fa1c8bee20571f6")
+          PY
