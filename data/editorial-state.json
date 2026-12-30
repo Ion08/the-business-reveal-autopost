@@ -494,5 +494,11 @@
     "id": "18354996619255402",
     "format": "short-film-studio-ink-v1",
     "asset_sha256": "7b6d5ae970fb82ebd2a6b52ec9e243121c2225e5b6d86df468cc98866036799c"
+  },
+  "2026-12-30/2": {
+    "status": "attempting",
+    "container": "18137348419871772",
+    "format": "short-film-studio-ink-v1",
+    "asset_sha256": "764cafbd8ab7901074316ec551c0456af78694ec5477ef38c09d6b850d39a5a6"
   }
 }
