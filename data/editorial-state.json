@@ -480,5 +480,11 @@
     "part": 3,
     "part_total": 5,
     "asset_sha256": "4da5ac2d906c642dab3967608700aadc4eee7b1fc18ca4b1fcc7d58f7185b69b"
+  },
+  "2026-12-30/0": {
+    "status": "attempting",
+    "container": "18137313880871772",
+    "format": "short-film-studio-ink-v1",
+    "asset_sha256": "a4aa01484a8aee305d224ae737644a37b8afa93176c131c77831f36974cb0903"
   }
 }
