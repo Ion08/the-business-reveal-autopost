@@ -1,0 +1,71 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Two identical magnets, two different falls. Copper's induced electric currents create a magnetic field opposing the magnet's motion. That's contactless braking. Animated illustration; timing is illustrative, not measurement. #Physics #Science #EddyCurrents #Engineering",
+    "sources": [
+      "https://plc.tamu.edu/demo/magnet-falling-in-tube/",
+      "https://www.physics.wisc.edu/outreach/wonders-of-physics-outreach-fellows/activities/eddy-currents/"
+    ],
+    "fact_checked": "2026-12-30",
+    "assets": {
+      "magnet-copper.mp4": "a4aa01484a8aee305d224ae737644a37b8afa93176c131c77831f36974cb0903"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Why does the water stay in an upside-down glass? The sealed card lets outside air pressure hold it in place. Break the seal and the water spills. Illustrated physics demonstration. #Physics #Science #Curiosity",
+    "sources": [
+      "https://labdemos.physics.sunysb.edu/i.-thermodynamics/i3.-gases/inverted_glass_of_water.php",
+      "https://www.sfu.ca/physics/demos/demos-experiments/card-glass-surrey.html"
+    ],
+    "fact_checked": "2026-12-30",
+    "assets": {
+      "water-card.mp4": "7b6d5ae970fb82ebd2a6b52ec9e243121c2225e5b6d86df468cc98866036799c"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": true,
+    "caption": "He gave a stray dog his umbrella. The dog gave him something back. An original fictional micro-story. #shortfilm #animation #kindness",
+    "sources": [],
+    "fact_checked": "2026-12-30",
+    "assets": {
+      "umbrella-wallet.mp4": "764cafbd8ab7901074316ec551c0456af78694ec5477ef38c09d6b850d39a5a6"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "A boat with no motor: a single drop of soap behind a notched paper boat lowers the surface tension there. The stronger pull of the water ahead moves it forward. 🧼⛵ #Science #Physics #SurfaceTension #TheBusinessReveal",
+    "sources": [
+      "https://www.eecis.udel.edu/~vijay/BLAST/surface_tension/boat.html",
+      "https://instructional-resources.physics.uiowa.edu/2a3013-surface-tension-boat"
+    ],
+    "fact_checked": "2026-12-30",
+    "assets": {
+      "soap-powered-boat.mp4": "b97511f0d61dcb81fe53423a09e78082b2eb39ca7596d046224c04474693915d"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": true,
+    "caption": "Fiction: His last coin disappeared into this vending machine. One press brought fifty years of forgotten change tumbling out. #ShortFilm #Animation #PlotTwist",
+    "sources": [],
+    "fact_checked": "2026-12-30",
+    "assets": {
+      "coin-refund.mp4": "58cfafe2b1082f30b14f8bb9c53bb486d5e167c86a0b9fc374f63063fbdbf805"
+    }
+  }
+]
