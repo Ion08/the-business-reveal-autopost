@@ -1,0 +1,74 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Two eggs, one surprising difference. Briefly stop and release both after spinning them: a raw egg can start rotating again because its interior liquid retains motion; a hard-boiled egg stays still. Animated illustration; timing and cutaway simplified. #Physics #EverydayScience #Inertia #TheBusinessReveal",
+    "sources": [
+      "https://www.unco.edu/nhs/science/pdf/demos/2013_NSTA_Demos.pdf#page=5",
+      "https://www.bgsu.edu/content/dam/BGSU/nwo/documents/hands-on-activites/EggScience.pdf#page=1",
+      "https://sprott.physics.wisc.edu/wop/HomeExperiments/"
+    ],
+    "fact_checked": "2026-12-31",
+    "assets": {
+      "egg-spin.mp4": "523049e81fe13453b9dff166750309c29ec596d6405b32b3ac75a8b9ef3c02f5"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Which melts first? Metal feels colder than wood at the same room temperature because it transfers heat away from your hand faster. That same conduction can melt an identical ice cube more quickly. Original illustrated time-lapse, not a measured duration. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://bundy.byu.edu/wp-content/uploads/2017/02/Lesson%20Plans/Heat%20Transfer%20Engineering%20Adventures%202015.pdf#page=8",
+      "https://yppsweb2.its.yale.edu/physics/demos/demomain.asp?id=4B40.10&record=Back&task=viewdemo",
+      "https://serc.carleton.edu/sp/mnstep/activities/27724.html"
+    ],
+    "fact_checked": "2026-12-31",
+    "assets": {
+      "ice-metal-wood.mp4": "1cfece88d90f705aa5a66d37a2886695d29324d7c742ab98692ccd34c7468dc5"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": true,
+    "caption": "Fiction: He took a photo of an empty park bench. Somehow, tomorrow had already left a little clue. Original animated micro-story. #Animation #ShortFilm #Fiction #TheBusinessReveal",
+    "sources": [],
+    "fact_checked": "2026-12-31",
+    "assets": {
+      "tomorrow-camera.mp4": "0ba10817f7e6872081c3cca58833c76271f8ec31723b48e1c2cd0d97fe08bbdc"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "A wood frog can survive winter with its heart stopped while ice forms in its tissues. Glucose helps protect its cells from freeze damage; it thaws and moves again in spring. Original animated illustration; time and tissue detail are simplified. #WoodFrog #Nature #Science #TheBusinessReveal",
+    "sources": [
+      "https://www.uaf.edu/news/archives/news-archives-2010-2021/alaska-frogs.php",
+      "https://www.uaf.edu/museum/exhibits/digital-media/exhibit-and-education/",
+      "https://sercblog.si.edu/wintering-wood-frogs-freeze-solid/"
+    ],
+    "fact_checked": "2026-12-31",
+    "assets": {
+      "wood-frog-winter.mp4": "0d8627d42b84af01ef44a567eb6955a92849c4a57af5044a1d573ec5fcf2036d"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": true,
+    "caption": "Fiction: A tiny star dropped into his midnight cocoa. He made one last wish and sent it home. Happy New Year! #NewYear #Animation #ShortFilm #Fiction",
+    "sources": [],
+    "fact_checked": "2026-12-31",
+    "assets": {
+      "midnight-star.mp4": "7c2b57047df40f2724c8896d17ff006cc66b4b9bfdead2b7f9cf565369beec57"
+    }
+  }
+]
