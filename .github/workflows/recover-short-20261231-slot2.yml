@@ -1,0 +1,49 @@
+name: Recover Dec 31 short slot 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-short-20261231-slot2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Verify and recover earliest missing short
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2026-12-31"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ((16,20) <= (now.hour,now.minute) <= (17,15)):
+              raise SystemExit("Outside authorized same-day recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal" or publisher.expected_format(day) != "short-film-studio-ink-v1" or publisher.is_serial(day):
+              raise SystemExit("Wrong account or format")
+          for file, sha in (("queue/2026-12-31/manifest.json","a184c7f844b918a9217910b9f244fe954828aa0d"),("editorial_publish.py","ee0f483e78a97de927ab081296e3c11e7e4e80a0")):
+              if subprocess.check_output(["git","hash-object",file],text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; no write")
+          queue = {p["slot"]:p for p in publisher.validate(day)}
+          post = queue[2]
+          if (post.get("kind"),post.get("format"),post.get("fictional"),post.get("assets")) != ("reel","short-film-studio-ink-v1",True,{"tomorrow-camera.mp4":"0ba10817f7e6872081c3cca58833c76271f8ec31723b48e1c2cd0d97fe08bbdc"}):
+              raise SystemExit("Unexpected short Reel")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          expected = {"2026-12-31/0":{"status":"published","permalink":"https://www.instagram.com/reel/DhnARnqhFec/","id":"18506053111111596","format":"short-film-studio-ink-v1","asset_sha256":"523049e81fe13453b9dff166750309c29ec596d6405b32b3ac75a8b9ef3c02f5"},"2026-12-31/1":{"status":"published","permalink":"https://www.instagram.com/reel/DhnNq5epCsb/","id":"17948306382398226","format":"short-film-studio-ink-v1","asset_sha256":"1cfece88d90f705aa5a66d37a2886695d29324d7c742ab98692ccd34c7468dc5"}}
+          if {key: entry for key, entry in state.items() if key.startswith(day + "/")} != expected:
+              print("Same-day verified state changed; no write.")
+              raise SystemExit(0)
+          publisher.publish(day,post,"0b8abd073f20851e49370ee61fcd9f38e9d9bf97")
+          PY
