@@ -531,8 +531,9 @@
     "asset_sha256": "1cfece88d90f705aa5a66d37a2886695d29324d7c742ab98692ccd34c7468dc5"
   },
   "2026-12-31/2": {
-    "status": "attempting",
-    "container": "18137538409871772",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/Dhnbj_9gTEP/",
+    "id": "17904379038395623",
     "format": "short-film-studio-ink-v1",
     "asset_sha256": "0ba10817f7e6872081c3cca58833c76271f8ec31723b48e1c2cd0d97fe08bbdc"
   }
