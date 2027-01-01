@@ -552,8 +552,9 @@
     "asset_sha256": "7c2b57047df40f2724c8896d17ff006cc66b4b9bfdead2b7f9cf565369beec57"
   },
   "2027-01-01/0": {
-    "status": "attempting",
-    "container": "18137766580871772",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhplERVBvJi/",
+    "id": "17995438740089991",
     "format": "short-film-studio-ink-v1",
     "asset_sha256": "2e8343f51334c7d9bdf8c4e522fa08b7546bb563bee37c3ebdd412bd316e97e8"
   }
