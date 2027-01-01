@@ -557,5 +557,11 @@
     "id": "17995438740089991",
     "format": "short-film-studio-ink-v1",
     "asset_sha256": "2e8343f51334c7d9bdf8c4e522fa08b7546bb563bee37c3ebdd412bd316e97e8"
+  },
+  "2027-01-01/1": {
+    "status": "attempting",
+    "container": "18137779624871772",
+    "format": "short-film-studio-ink-v1",
+    "asset_sha256": "70645e09261b2cfd52f66455dcf3f19d66f91b1770602ffa57877cead74c3c33"
   }
 }
