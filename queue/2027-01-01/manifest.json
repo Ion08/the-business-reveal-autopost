@@ -1,0 +1,79 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Can a thread lift an ice cube? Lay a wet thread on the ice, sprinkle a little salt where they touch, wait about a minute (sometimes longer), then lift gently. Salt lowers the freezing point and melts some ice, drawing heat from the wet thread; its water refreezes and attaches it to the cube. Original animated demonstration; time-lapse and contact details are simplified. #ScienceExperiment #Physics #Chemistry #TheBusinessReveal",
+    "sources": [
+      "https://spark.iop.org/sew-ice-cube",
+      "https://www.calacademy.org/sites/default/files/assets/docs/sah_ice-fishing_for_ice_211203.pdf#page=1",
+      "https://phoenixmed.arizona.edu/faq/sticky-ice-experiment"
+    ],
+    "fact_checked": "2027-01-01",
+    "assets": {
+      "ice-fishing.mp4": "2e8343f51334c7d9bdf8c4e522fa08b7546bb563bee37c3ebdd412bd316e97e8"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Same paper, same weight. Crumple one sheet and drop both together: the crumpled sheet lands first because its smaller area facing the airflow usually produces less drag. Gravity is unchanged. Original animated illustration; fall times and air-flow arrows are illustrative, not measured data. #EverydayScience #Physics #TheBusinessReveal",
+    "sources": [
+      "https://yppsweb2.its.yale.edu/physics/demos/viewdemo.asp?ID=2C50.10&Record=Back",
+      "https://phys-office.phys.washington.edu/lectdemo/catalog.aspx?area=2",
+      "https://demoweb.physics.ucla.edu/node/413"
+    ],
+    "fact_checked": "2027-01-01",
+    "assets": {
+      "paper-race.mp4": "70645e09261b2cfd52f66455dcf3f19d66f91b1770602ffa57877cead74c3c33"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "A basilisk lizard really can run across water! Each slap and downward stroke generates support while an air cavity forms around the foot; the foot withdraws quickly before the cavity closes. Original animated illustration with simplified slow-motion cutaway. #Basilisk #Nature #Physics #TheBusinessReveal",
+    "sources": [
+      "https://www.nature.com/articles/380340a0",
+      "https://www.pnas.org/doi/full/10.1073/pnas.0405736101",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3104583/",
+      "https://nationalzoo.si.edu/animals/green-crested-basilisk"
+    ],
+    "fact_checked": "2027-01-01",
+    "assets": {
+      "basilisk-water-run.mp4": "eff6b5a8824739eacbc4abf5158cdf292d936e964482217ae5b63c8a5975c506"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Did the pencil snap? A straight pencil can look bent in water because light changes direction when it passes from water into air. Take it out and the pencil is still straight. Original animated illustration; the refraction angle is simplified. #Science #Physics #Refraction #TheBusinessReveal",
+    "sources": [
+      "https://osa.magnet.fsu.edu/futurescientists/intermediate/bentpencil.html",
+      "https://hyperphysics.phy-astr.gsu.edu/hbase/geoopt/refr2.html",
+      "https://scied.ucar.edu/activity/refraction-measures-density"
+    ],
+    "fact_checked": "2027-01-01",
+    "assets": {
+      "pencil-refraction.mp4": "b67cb544d4613453d9ed02bf2330fe40cdbd432c6df5d18351f5c9e1515f6ec1"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": true,
+    "caption": "Fiction: One sock went into a laundromat dryer. Every sock it had ever stolen came flying back out. Original animated micro-story. #Animation #ShortFilm #Fiction #TheBusinessReveal",
+    "sources": [],
+    "fact_checked": "2027-01-01",
+    "assets": {
+      "sock-thief.mp4": "1d6d26148f896e43a46ced87fe2022610158742f5354b238a830fcb489161b49"
+    }
+  }
+]
