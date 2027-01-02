@@ -1,0 +1,49 @@
+name: Recover Jan 2 short slot 0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-short-20270102-slot0.yml']
+permissions:
+  contents: write
+concurrency:
+  group: business-reveal-publisher
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Ion08/the-business-reveal-autopost' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install ffprobe if missing
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Verify and recover earliest missing short
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          import editorial_publish as publisher
+          day = "2027-01-02"
+          now = datetime.now(publisher.TZ)
+          if now.date().isoformat() != day or not ((12,20) <= (now.hour,now.minute) <= (13,15)):
+              raise SystemExit("Outside authorized same-day recovery window")
+          if publisher.REPO != "Ion08/the-business-reveal-autopost" or publisher.ACCOUNT != "thebusinessreveal" or publisher.expected_format(day) != "short-film-studio-ink-v1" or publisher.is_serial(day):
+              raise SystemExit("Wrong account or format")
+          for file, sha in (("queue/2027-01-02/manifest.json","9cb790d38bde4a9b69c64aa25a5d7eedda343799"),("editorial_publish.py","ee0f483e78a97de927ab081296e3c11e7e4e80a0")):
+              if subprocess.check_output(["git","hash-object",file],text=True).strip() != sha:
+                  raise SystemExit("Pinned input changed; no write")
+          queue = {p["slot"]:p for p in publisher.validate(day)}
+          post = queue[0]
+          if (post.get("kind"),post.get("format"),post.get("fictional"),post.get("assets")) != ("reel","short-film-studio-ink-v1",False,{"spool-reversal.mp4":"99ad99f37f1091de6e99e45aec30e6d54f4cd3b02d22862e76459828fe996d78"}):
+              raise SystemExit("Unexpected short Reel")
+          state = json.loads(publisher.STATE.read_text()) if publisher.STATE.exists() else {}
+          expected = {}
+          if {key: entry for key, entry in state.items() if key.startswith(day + "/")} != expected:
+              print("Same-day verified state changed; no write.")
+              raise SystemExit(0)
+          publisher.publish(day,post,"a0fb531026fc9c7c339686e2ab82ba2cf71b869f")
+          PY
