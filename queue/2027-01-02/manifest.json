@@ -1,0 +1,81 @@
+[
+  {
+    "slot": 0,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "The same spool can roll in two opposite directions. With its string unwinding from underneath, pull steeply upward and to the right: it can roll left. Pull almost horizontally to the right: it can roll right. The angle changes the direction of torque about the point where the spool meets the bench; the reversal angle depends on the geometry and sufficient friction. Near the transition it may slide. Original animated illustration, not a measured experiment. #Physics #Torque #EverydayScience #TheBusinessReveal",
+    "sources": [
+      "https://sciencedemonstrations.fas.harvard.edu/presentations/yo-yo",
+      "https://instructional-resources.physics.uiowa.edu/1k1030-walk-spool"
+    ],
+    "fact_checked": "2027-01-02",
+    "assets": {
+      "spool-reversal.mp4": "99ad99f37f1091de6e99e45aec30e6d54f4cd3b02d22862e76459828fe996d78"
+    }
+  },
+  {
+    "slot": 1,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Two crossed linear polarizers block almost all light. Insert a third at 45° between them and some light gets through: the middle filter selects a diagonal component, and the final filter can transmit part of that component. Removing it brings back darkness. Original animated illustration, not a measured brightness experiment. #EverydayScience #Optics #Physics #TheBusinessReveal",
+    "sources": [
+      "https://physicslabs.colorado.edu/demos/optics/polarization/dichroic-polarization/polaroid-sheets/",
+      "https://web.physics.ucsb.edu/~lecturedemonstrations/New%20demos/Crossed%20polarizers%20with%20third%20polarizer.htm"
+    ],
+    "fact_checked": "2027-01-02",
+    "assets": {
+      "third-polarizer.mp4": "792766e391419f0d524e127a6d75652606c216e67c1b6db8ad9a68e6c4c8c2a3"
+    }
+  },
+  {
+    "slot": 2,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Squeeze a sealed, water-filled flexible bottle and a balanced Cartesian diver sinks. The increased water pressure compresses its trapped air; water enters the open-bottom diver, increasing its average density. Release the pressure and the air expands, making it rise again. Original illustrated demonstration; magnified cutaway and timing are simplified. #Physics #ScienceExperiment #Buoyancy #TheBusinessReveal",
+    "sources": [
+      "https://www.phys.vt.edu/outreach/projects-and-demos/cartesian-divers.html",
+      "https://chemed.chem.purdue.edu/demos/demosheets/1.2.html",
+      "https://www.physics.colostate.edu/physics-demos/cartesian-diver/",
+      "https://democart.phas.ubc.ca/doku.php?id=demonstrations%3A2_fluid_mechanics%3A2b_statics_of_fluids%3Acartesian_diver%3Astart"
+    ],
+    "fact_checked": "2027-01-02",
+    "assets": {
+      "cartesian-diver.mp4": "84d950ac6381d3ca9bc59e169bb584d1f5c3c217e3602f6f0862626b5b764565"
+    }
+  },
+  {
+    "slot": 3,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "Why does metal bend without being pushed? A bimetal strip bonds two different metals. Brass expands more than invar steel when heated, forcing the strip to curve away from the brass side. When it returns to its initial temperature, it returns to its initial shape. This principle powers some thermostats. Animated illustration; deformation exaggerated and time compressed for clarity. #Physics #Science #ThermalExpansion #TheBusinessReveal",
+    "sources": [
+      "https://labdemos.physics.sunysb.edu/i.-thermodynamics/i1.-thermal-properties-of-matter/thermal_expansion_bimetal_strip",
+      "https://physics.purdue.edu/demos/display_page.php?item=3A-03",
+      "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/48.09.html"
+    ],
+    "fact_checked": "2027-01-02",
+    "assets": {
+      "bimetal-bends.mp4": "98cf1f73ae324321478ef22b5ee56a7f10bf65ced5b7b28525df60b5549f2600"
+    }
+  },
+  {
+    "slot": 4,
+    "kind": "reel",
+    "format": "short-film-studio-ink-v1",
+    "fictional": false,
+    "caption": "A ping-pong ball can float in an upward air jet, even when the hair dryer is tilted a little. The upward force balances gravity, while airflow curving around the ball can exert a restoring force when the ball drifts sideways (Coandă effect). Tilt too far or push too hard and it falls. Original illustrated demonstration; airflow lines are schematic, not measured. Use the cool-air setting, away from water. #Science #Physics #FluidDynamics #TheBusinessReveal",
+    "sources": [
+      "https://circus.physics.ucsb.edu/2021/12/07/hair-dryer-levitation/",
+      "https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/600-demo-highlight-coanda-effect-2.html",
+      "https://www3.eng.cam.ac.uk/~hemh1/kitchen4.htm"
+    ],
+    "fact_checked": "2027-01-02",
+    "assets": {
+      "floating-ping-pong.mp4": "d9a7d20b3811c570ada307c7003d774cbf9ef28b6694d38185f61bb4365af378"
+    }
+  }
+]
